@@ -1,6 +1,6 @@
 """Build Lecture 1 scaffolded Version A (bullets + sub-bullets) and Version B (paragraphs)
 from the 60-slide V2 scaffolded deck and content_l1.py."""
-import copy, json, re, sys
+import copy, json, os, re, sys
 from lxml import etree
 from pptx import Presentation
 from pptx.util import Pt, Emu
@@ -10,14 +10,16 @@ _c = importlib.import_module(os.environ.get('CONTENT', 'content_l1'))
 S, TITLES, TAKEAWAYS = _c.S, _c.TITLES, _c.TAKEAWAYS
 SUFFIX = os.environ.get('SUFFIX', '')
 
-SRC = "L1S.pptx"
+SRC = os.environ.get("SRC", "L1S.pptx")
+LEC = os.environ.get("LEC", "1")
 NS = {"a": "http://schemas.openxmlformats.org/drawingml/2006/main"}
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
-BODY_COLOR, BOLD_COLOR = "000000", "16181D"
+BODY_COLOR, BOLD_COLOR = "000000", os.environ.get("BOLD", "16181D")
 BOX = (457200, 1055340, 5829300, 5162580)          # left, top, width, height (EMU)
 FONT = {False: "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
         True: "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"}
-data = {d["n"]: d for d in json.load(open("l1.json"))}
+data = {d["n"]: d for d in json.load(open(os.environ.get("DATA", "l1.json")))}
+CAP_RE = re.compile(r"^[A-Z].{0,60}?\(\d{4}\)[a-z]?, Fig\.")
 
 
 def runs(text):
@@ -168,7 +170,7 @@ def build(version):
     report = []
     for idx, slide in enumerate(prs.slides, 1):
         if idx in S:
-            old = set(data[idx]["body"])
+            old = {t for t in data[idx]["body"] if not CAP_RE.match(t)}
             for sh in list(slide.shapes):
                 if sh.has_text_frame and sh.text_frame.text.strip() in old:
                     sh._element.getparent().remove(sh._element)
@@ -186,7 +188,7 @@ def build(version):
             report.append((idx, size, round(h)))
         elif idx == 60:
             boxes = sorted([sh for sh in slide.shapes if sh.has_text_frame and sh.text_frame.text.strip()
-                            and 1000000 < sh.top < 6000000], key=lambda s: (s.top, s.left))
+                            and 800000 < sh.top < 6000000], key=lambda s: (s.top, s.left))
             for sh, (lead, rest) in zip(boxes, TAKEAWAYS):
                 rs = [r for p in sh.text_frame.paragraphs for r in p.runs]
                 rs[0].text, rs[1].text = lead, " " + rest
@@ -197,7 +199,7 @@ def build(version):
                 full = "\n".join(p.text for p in tf.paragraphs).replace("\x0b", "\n")
                 refs = full[full.index("References:"):] if "References:" in full else ""
                 tf.text = "\n".join(["Teaching transcript:"] + [f"{a} {b}" for a, b in TAKEAWAYS] + [""] + refs.split("\n"))
-    out = f"Neuroethology_Lecture1_Scaffolded{SUFFIX}_Version_{version}.pptx"
+    out = f"Neuroethology_Lecture{LEC}_Scaffolded{SUFFIX}_Version_{version}.pptx"
     prs.save(out)
     print(version, out, "sizes:", sorted({s for _, s, _ in report}), "max h", max(h for *_, h in report), "of", round(H_PT))
     return out
