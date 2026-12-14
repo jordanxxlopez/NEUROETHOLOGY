@@ -5,7 +5,10 @@ from lxml import etree
 from pptx import Presentation
 from pptx.util import Pt, Emu
 from PIL import ImageFont
-from content_l1 import S, TITLES, TAKEAWAYS
+import os, importlib
+_c = importlib.import_module(os.environ.get('CONTENT', 'content_l1'))
+S, TITLES, TAKEAWAYS = _c.S, _c.TITLES, _c.TAKEAWAYS
+SUFFIX = os.environ.get('SUFFIX', '')
 
 SRC = "L1S.pptx"
 NS = {"a": "http://schemas.openxmlformats.org/drawingml/2006/main"}
@@ -194,7 +197,7 @@ def build(version):
                 full = "\n".join(p.text for p in tf.paragraphs).replace("\x0b", "\n")
                 refs = full[full.index("References:"):] if "References:" in full else ""
                 tf.text = "\n".join(["Teaching transcript:"] + [f"{a} {b}" for a, b in TAKEAWAYS] + [""] + refs.split("\n"))
-    out = f"Neuroethology_Lecture1_Scaffolded_Version_{version}.pptx"
+    out = f"Neuroethology_Lecture1_Scaffolded{SUFFIX}_Version_{version}.pptx"
     prs.save(out)
     print(version, out, "sizes:", sorted({s for _, s, _ in report}), "max h", max(h for *_, h in report), "of", round(H_PT))
     return out

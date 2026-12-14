@@ -1,7 +1,10 @@
 import re,sys
 sys.path.insert(0,'/home/user/NEUROETHOLOGY/tools')
 import style_rules as sr
-from content_l1 import S,TAKEAWAYS,TITLES
+import os, importlib
+_c=importlib.import_module(os.environ.get('CONTENT','content_l1'))
+S,TAKEAWAYS,TITLES=_c.S,_c.TAKEAWAYS,_c.TITLES
+# S,TAKEAWAYS,TITLES
 BAN=[r"\bnot\b",r"n't\b",r"\bcannot\b",r"\bonly\b",r"\blimit",r"\bunknown\b",r"\bunresolved\b",r"\bremains? (open|unclear)",r"\balone\b",r"\bmerely\b",r"\bproof\b",
  r"\bhowever\b",r"\bcaveat",r"\bestablish",r"\bnecessarily\b",r"\bfail",r"\bwithout establishing",r"\blike\b",r"\bas if\b",r"\bakin\b",r"\bmetaphor",r"\banalog",
  r"\btogether\b",r"\bbring",r"\bread together",r"\bcompar(ison|ed with)\b",r"\bthis (slide|figure|panel)\b",r"\b(I|we|our|us|let's)\b",r"—",r"\bwill\b",r"\bis going to\b",
