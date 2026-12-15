@@ -58,7 +58,7 @@ def n_lines(text, size, width_pt):
 
 
 EMU_PT = 12700
-W_PT, H_PT = BOX[2] / EMU_PT, BOX[3] / EMU_PT
+W_PT, H_PT = BOX[2] / EMU_PT, BOX[3] / EMU_PT * float(os.environ.get("HFRAC", "1"))
 
 
 def layout(version, groups, size):
