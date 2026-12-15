@@ -1,0 +1,199 @@
+# Fill tuning for Lecture 1 V4: added teaching sub-bullets (new material) and trims.
+import copy, content_l1_v4 as base
+TITLES = base.TITLES
+TAKEAWAYS = base.TAKEAWAYS
+S = copy.deepcopy(base.S)
+
+ADD = [
+(6,1,"A single bat can catch large numbers of insects in one night, so moths face this danger constantly."),
+(7,1,"Placing a trait on such a tree reveals which groups have it and how often it appears or disappears."),
+(12,2,"The narrow spread shows a detailed memory, not a rough sense of direction."),
+(13,3,"The wider scene serves as a check on the nearby cues."),
+(15,3,"A wasp therefore stores its landmarks together with the scene behind them."),
+(18,1,"Each possibility predicts a different place for the wasp to search when part of the information is removed."),
+(18,3,"Their many small lenses give a coarse image but excellent detection of position and movement across the whole view."),
+(19,1,"Pressing the walls into the sand left no gap through which odor could leak."),
+(19,3,"Sight alone guides the wasp to an entrance hidden under both sand and plastic."),
+(20,2,"Necessity and sufficiency together identify which sense controls this final step of homing."),
+(21,1,"Explanations at different levels complement one another, because each answers a different part of the same question."),
+(25,2,"When the membrane repolarizes, potassium channels close and the extra outward current fades away."),
+(27,2,"Because large depolarizations open more channels faster, potassium current grows quickly near the peak of a spike."),
+(28,2,"Because m rises quickly and h falls slowly, their product peaks briefly before inactivation takes over."),
+(31,2,"The speed depends on both the membrane's channels and the axon's internal resistance."),
+(32,2,"Extra potassium current briefly drives the membrane below rest, a dip called the **afterhyperpolarization**."),
+(32,3,"A neuron firing at its maximum rate sends impulses separated by little more than the refractory period."),
+(33,1,"The leading edge of the impulse is where sodium channels are newly opening."),
+(34,1,"Most birds, such as chickens and pigeons, develop normal calls without ever hearing adults of their species."),
+(35,1,"Fast features reflect fine vocal control, and rhythm reflects whole-song timing."),
+(35,2,"These differences make isolate song sound slurred and uneven to a listener."),
+(37,1,"In wild-type song, no single syllable usually takes up most of the motif."),
+(37,2,"This balancing appeared even though each pupil heard only its unbalanced tutor."),
+(38,1,"Error alone would push song further from the species norm with every generation."),
+(38,3,"The pull toward typical values comes from the learner, so even a poor tutor produces a better pupil."),
+(39,2,"Rhythm and spectral features recovered at different speeds."),
+(39,3,"Learned song can therefore change much faster than genes, which take many generations to shift."),
+(40,1,"Female zebra finches do not sing, so only the males provided song models."),
+(40,2,"By the later clutches, colony song came close to the song of normal colonies in most measured features."),
+(41,2,"The full species-typical song requires both the inherited biases and generations of learning."),
+(42,2,"Each young bird lived with a single adult tutor from which to learn."),
+(42,3,"In adult males, FoxP2 levels in Area X also fall while a bird sings alone, linking the gene to singing itself."),
+(43,3,"In humans, **FOXP2** was the first gene linked to an inherited speech and language disorder."),
+(44,3,"**LMAN** adds variability to practice songs, helping young birds try out different versions."),
+(45,1,"The treated volume was similar in knockdown and control birds."),
+(46,2,"A song with missing syllables is shorter and less complete than the tutor's motif."),
+(46,3,"Female zebra finches prefer well-learned songs, so complete copying matters for a male's **mating success**."),
+(47,2,"Knockdown syllables often differed in length from the tutor's versions."),
+(47,3,"Entropy is one of several acoustic features used to compare a pupil's syllable with its tutor's."),
+(48,1,"Stereotyped song allows a female to recognize a particular male reliably."),
+(48,2,"Variable syllable durations also make the timing of the whole song less regular."),
+(48,3,"Young birds produce variable song while practicing, and this variability normally shrinks as learning ends."),
+(49,1,"Day 90 marks the end of the main learning period in zebra finches."),
+(49,2,"Knockdown birds lost ground during the late phase of practice, when normal birds refine their copies."),
+(49,3,"Variability that rises with age means the song moved away from a stable form as the birds matured."),
+(50,1,"During subsong, a young bird's output barely resembles adult song."),
+(51,1,"Tree sparrows are common across Europe and Asia and often breed close to people."),
+(52,1,"The three sizes covered objects smaller than, equal to and larger than a sparrow's own egg."),
+(52,3,"Latency curves showed how many objects were still in the nest at each point during the hour."),
+(53,1,"Tree sparrow eggs are pale and heavily speckled with brown."),
+(53,3,"Pale material stands out in a dark nest cavity, where tree sparrows usually breed."),
+(54,1,"The **common cuckoo** is the best-known brood parasite in Europe, and its eggs often resemble those of its host."),
+(54,3,"Egg rejection in heavily parasitized species may have grown from the same cleaning tendency."),
+(55,1,"Many small birds **puncture** a foreign egg with the bill instead of lifting it."),
+(55,1,"Lifting a whole egg, called **grasp ejection**, requires a bill wide enough to hold it."),
+(56,1,"Sound-producing structures differ between families, so each must be identified separately."),
+(56,3,"In tiger moths, the tymbals sit on the thorax and produce rapid trains of clicks."),
+(57,1,"Bright warning colors work by day, while warning sounds work against predators that hunt in the dark."),
+(57,2,"The sound clusters crossed family lines, grouping moths that are only distantly related."),
+(58,1,"Batesian mimicry is named for **Henry Walter Bates**, who studied butterflies in the Amazon."),
+(36,2,"Shortening the long syllables moved them back into the normal range."),
+(47,1,"Scores near 100 would mean a near-perfect copy of the tutor's syllable."),
+(51,3,"Clearing debris also removes material that can harbor nest parasites."),
+(55,1,"Each cause offers a different reason why a parasite egg can survive in a nest."),
+(59,1,"Duty cycle depends on both how often a moth clicks and how long each click lasts."),
+]
+for n,g,s in ADD:
+    S[n][g-1][1].append(s)
+
+def drop(n,g,startswith):
+    subs=S[n][g-1][1]
+    for i,s in enumerate(subs):
+        if s.startswith(startswith): del subs[i]; return
+    raise SystemExit(f"drop miss {n},{g},{startswith}")
+
+# trims for slides that run over
+sub=S[2][2][1][0]; S[2][2][1][0]=sub.split(" Neural studies")[0]
+drop(3,2,"An animal's development")
+drop(5,1,"After that period")
+drop(22,1,"Its great width")
+drop(23,2,"Because the two currents")
+s=S[36][2][1][0]; S[36][2][1][0]=s.replace(", so a bird copying a poor model still moves toward the song typical of its species","")
+
+# --- line-wrap fine tuning (wording tightened, no content lost) ---
+def rep(n,g,which,old,new):
+    if which=="main":
+        m,subs=S[n][g-1]; assert old in m,(n,old); S[n][g-1]=(m.replace(old,new),subs)
+    else:
+        subs=S[n][g-1][1]
+        for i,s in enumerate(subs):
+            if old in s: subs[i]=s.replace(old,new); return
+        raise SystemExit(f"rep miss {n} {old}")
+rep(13,2,"sub","Distant features such as **bushes and the skyline** had not moved","Distant **bushes and the skyline** had not moved")
+drop(32,1,"Early second stimuli")
+rep(32,1,"sub","Later stimuli produced **progressively larger** responses, and the calculations matched the recorded recovery.","Responses grew **progressively larger** as the delay lengthened, and the calculations matched the recorded recovery.")
+rep(35,2,"sub","These differences make isolate song sound slurred and uneven to a listener.","Isolate song therefore sounds slurred and uneven.")
+rep(35,3,"sub","They allow isolate and wild-type songs to be compared **feature by feature**.","They allow songs to be compared **feature by feature**.")
+rep(36,1,"main","adult tutors that had been raised in isolation and sang **abnormal songs**","adult tutors raised in isolation that sang **abnormal songs**")
+rep(47,1,"sub","Scores near 100 would mean a near-perfect copy of the tutor's syllable.","A score of 100 would mean a perfect copy.")
+rep(47,2,"sub","Knockdown syllables often differed in length from the tutor's versions.","Knockdown syllables often differed in length from the tutor's.")
+rep(51,1,"sub","Tree sparrows are common across Europe and Asia and often breed close to people.","Tree sparrows are common across Europe and Asia.")
+rep(51,2,"main","during **egg laying** and during **incubation**","during **egg laying** and **incubation**")
+rep(51,2,"main","a standard egg shape about **19.4 mm** long, the size of a sparrow egg","a standard **19.4 mm** egg shape, the size of a sparrow egg")
+rep(55,1,"sub","Many small birds **puncture** a foreign egg with the bill instead of lifting it.","Many small birds **puncture** a foreign egg instead of lifting it.")
+rep(55,1,"sub","Lifting a whole egg, called **grasp ejection**, requires a bill wide enough to hold it.","Lifting the whole egg, called **grasp ejection**, needs a wide bill.")
+
+# --- repetition and framing fixes ---
+rep(20,2,"sub","an entrance that shows no visible opening","an entrance with no visible opening")
+m,subs=S[46][1]
+S[46][1]=("The syllables that knockdown birds did sing were still recognizable copies of **tutor syllables**. What they lacked was the full set, because parts of the tutor's motif never appeared in their songs.", subs)
+m,subs=S[6][0]
+S[6][0]=("**Survival value** is judged by a behavior's consequences: whether animals that perform it leave more surviving offspring. For a moth flying at night, the greatest danger is an **insect-eating bat**.", subs)
+m,subs=S[46][1]
+S[46][1]=(m, ["A zebra finch motif contains several distinct syllables, so losing even one removes a noticeable part of the song.",
+              "The pupils heard these syllables many times, because each one lived with its tutor throughout the learning period."])
+
+# --- rendered-fill tuning ---
+def addsub(n,g,s): S[n][g-1][1].append(s)
+def split(n,g,startswith):
+    subs=S[n][g-1][1]
+    for i,s in enumerate(subs):
+        if s.startswith(startswith):
+            import re as _re
+            parts=_re.split(r'(?<=[.!?])\s+(?=[A-Z*])',s)
+            assert len(parts)>=2,(n,s[:30])
+            subs[i:i+1]=[parts[0]," ".join(parts[1:])]; return
+    raise SystemExit(f"split miss {n} {startswith}")
+addsub(11,1,"Lorenz shared the **1973 Nobel Prize** with Tinbergen and Karl von Frisch.")
+addsub(16,3,"The same memory can guide behavior in one setting and stay silent in another.")
+addsub(17,2,"Every barrier-tested wasp had followed the cubes in the trial just before.")
+addsub(24,2,"The amplifier responds within microseconds, faster than the channels themselves change.")
+addsub(37,1,"A song dominated by one syllable sounds monotonous and repetitive.")
+addsub(49,1,"At day 65, song is still **plastic**, changing from one day to the next.")
+addsub(51,1,"Readiness to clean the nest is one of many behaviors that shift with breeding hormones.")
+addsub(53,1,"Colors ranged from white through the natural egg color to dark.")
+addsub(58,2,"Müllerian mimicry is named for **Fritz Müller**, who studied butterflies in Brazil.")
+addsub(59,2,"In the final attack, a bat emits up to about **200 calls per second**, a burst called the **feeding buzz**.")
+addsub(59,3,"Moths with ears can also escape by **diving or flying erratically** away from an approaching bat.")
+addsub(42,1,"RNA interference also occurs naturally in cells as a defense against viruses.")
+split(14,2,"Shifting the corks")
+split(15,3,"Nearby and distant")
+split(36,1,"Each tutor and pupil")
+split(36,3,"As a result")
+rep(2,1,"sub","She returns many times a day carrying prey and must land on the **exact spot** above the hidden tunnel.","She returns many times a day with prey and must land on the **exact spot** above the tunnel.")
+rep(10,3,"sub","and moth sounds carry the same principle from **vision to hearing**","and moth sounds carry the principle from **vision to hearing**")
+rep(10,1,"sub","so unrelated species shared similar warning sounds","so unrelated species shared warning sounds")
+rep(12,2,"sub","The narrow spread shows a detailed memory, not a rough sense of direction.","The narrow spread reflects a detailed memory.")
+rep(13,1,"sub","After the wasps had learned the corks, the whole arrangement","Once learned, the whole arrangement")
+rep(14,3,"sub","Wasps searching in front of their burrows tend to **stop slightly short**","Searching wasps tend to **stop slightly short**")
+rep(32,3,"sub","A neuron firing at its maximum rate sends impulses separated by little more than the refractory period.","At its maximum rate, a neuron fires with gaps barely longer than the refractory period.")
+split(13,2,"During this **search flight**")
+rep(13,3,"sub","so a moved stone or twig near the nest","so a moved twig near the nest")
+rep(11,1,"sub","with Tinbergen and Karl von Frisch.","with Tinbergen and von Frisch.")
+rep(11,3,"sub","learns the scene around each new burrow it digs","learns the scene around each new burrow")
+rep(12,3,"sub","Because digging is aimed at the nest itself","Because digging targets the nest itself")
+rep(12,1,"main","Together, the marks form a physical record of exactly where","Together, the marks record exactly where")
+rep(24,2,"sub","The amplifier responds within microseconds, faster than the channels themselves change.","The amplifier responds within microseconds, faster than channels change.")
+rep(42,1,"sub","RNA interference also occurs naturally in cells as a defense against viruses.","RNA interference also occurs naturally as a defense against viruses.")
+drop(59,3,"Moths with ears can also escape")
+
+# --- replace restating sentences with new material ---
+def resub(n,g,startswith,new):
+    subs=S[n][g-1][1]
+    for i,s in enumerate(subs):
+        if s.startswith(startswith): subs[i]=new; return
+    raise SystemExit(f"resub miss {n} {startswith}")
+resub(13,3,"The wider scene serves","A whole panorama is rarely disturbed at once, so scene matching is hard to fool for long.")
+resub(12,2,"The narrow spread","Errors of a few centimeters are tiny compared with the distances the wasp flies on each trip.")
+resub(15,3,"A wasp therefore stores","Learning flights capture each landmark against its background from many angles.")
+resub(16,3,"The same memory can guide","Honeybees likewise recall different routes depending on the scene they see.")
+resub(27,2,"Because large depolarizations","During a spike, this voltage dependence builds potassium current just as the voltage peaks.")
+resub(37,2,"The result was a song","**Balanced** syllable use is one of the features that set normal song apart from isolate song.")
+resub(41,2,"The full species-typical song","Human language shows a similar interplay, since each child learns it from speakers who learned it themselves.")
+resub(41,3,"**Genes and culture** both shape","Part of every zebra finch's song is therefore inherited from earlier tutors rather than from its parents.")
+resub(47,2,"Knockdown syllables often differed","Small errors in duration change the **rhythm** of the whole motif.")
+resub(49,3,"Variability that rises with age","In normal birds, falling variability marks the **end of active learning**.")
+resub(56,2,"This identified the **tegula scales**","Because the clicks come from wing movement, the moth produces them **while flying**.")
+drop(55,3,"Females therefore carried out")
+drop(57,2,"Defended and undefended moths therefore")
+m,subs=S[57][1]
+S[57][1]=("Barber and colleagues measured the anti-bat sounds of **33 Ecuadorian moth species**. Each acoustic cluster contained at least one genus that bats found **unpalatable**.", subs)
+addsub(55,2,"Hosts unable to remove a parasite egg sometimes desert the nest or build a new floor over the clutch instead.")
+addsub(57,2,"The clusters grouped moths by acoustic features such as click rate and frequency rather than by family.")
+addsub(57,3,"In experiments, bats learned to avoid a distasteful moth's clicks within a few nights.")
+resub(57,2,"The clusters grouped moths by acoustic","The clusters grouped moths by click rate and frequency rather than by family.")
+resub(13,3,"A whole panorama is rarely","A whole panorama is rarely disturbed at once.")
+resub(42,1,"RNA interference also occurs","RNA interference also protects cells against viruses.")
+resub(57,3,"In experiments, bats learned","Bats learned to avoid a distasteful moth's clicks within a few nights.")
+resub(57,2,"The clusters grouped moths","The clusters grouped moths by click rate and frequency, not by family.")
+rep(42,2,"sub","throughout the period when the bird **memorized and practiced**","while the bird **memorized and practiced**")
+rep(42,3,"sub","Because FoxP2 controls many other genes","Because FoxP2 controls many genes")
+split(13,3,"When the two sources disagree")
