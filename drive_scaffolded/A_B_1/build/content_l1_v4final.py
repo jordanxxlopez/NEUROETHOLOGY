@@ -3,12 +3,12 @@ from content_l1_v4 import TITLES, TAKEAWAYS
 
 S = {2: [('**Neuroethology** studies how nervous systems produce the natural behaviors animals use to survive and reproduce. The solitary digger wasp *Microbembex monodonta* gives a clear example, '
       'because it must find a nest entrance that it has **buried under sand**.',
-      ['A female digs a burrow in open sand, closes the entrance, and leaves to hunt prey for her young.',
-       'She returns many times a day with prey and must land on the **exact spot** above the tunnel.']),
-     ('Cormons and Zeil found that the wasp locates its hidden entrance **by sight**. They placed clear covers over nests, including a tray **5.9 × 5.9 cm** pressed into the sand, and returning '
-      'wasps still landed and tried to dig directly above the entrance.',
-      ['The clear covers blocked **smell, touch and air movement** from the burrow while leaving the scene fully visible.',
-       "Accurate digging on top of a sealed surface places the wasp's guide in what it **sees**."]),
+      ['A female digs a burrow in open sand, lays a single egg in the cell at its end, and kicks sand over the entrance to **hide it**.',
+       'She then leaves to collect provisions for her larva and must land on the **exact spot** above the tunnel each time she returns.']),
+     ('Cormons and Zeil found that the wasp locates its hidden entrance **by sight**. They covered nests with layers of **plexiglass, paper and cloth**, and finally with a clear tray **5.9 × 5.9 '
+      'cm** sealed into the sand, and returning wasps still dug above the entrance.',
+      ['The covers blocked **smell, touch and sound** from the burrow, along with the shape of the sand surface.',
+       "The wider visual scene stayed in view, and it was enough to guide the wasp's **final landing**."]),
      ("A **behavior** is an observable action, such as a wasp digging where it expects its nest. The location of each dig reveals where the wasp's memory places its goal, so behavior offers a direct "
       'view of an **internal map**.',
       ["Knowing that **vision** guides the final approach identifies the sensory system that stores the wasp's memory of home."])],
@@ -27,7 +27,7 @@ S = {2: [('**Neuroethology** studies how nervous systems produce the natural beh
       ['Between eye and muscle lies a chain of neurons that compares the current view with a **stored memory** of home.']),
      ('Moving a visual cue moves the behavior. Cormons and Zeil set **three cork landmarks** around hidden nests, then shifted them by **3.4 to 6.75 cm** while the wasps were away, and returning '
       'wasps began digging where the corks now placed the nest.',
-      ['The first digs landed **beside the moved landmarks** instead of over the real entrance.', 'Within a minute or two, the wasps **corrected** their search and entered the true burrow.']),
+      ['The first digs landed **beside the moved landmarks** instead of over the real entrance.', 'After these misplaced digs, the wasps **corrected** their search and entered the true burrow.']),
      ('A **cue** is any piece of information an animal uses to guide a behavior. Cues can be **visual, chemical, tactile or acoustic**, and an animal often has several available at once.',
       ['For the digger wasp, objects close to the entrance are powerful cues for the **final landing**.', 'Bees and ants that return to a fixed nest also rely heavily on **visual landmarks**.'])],
  5: [("**Ontogeny** is the development of an individual's behavior and of the brain machinery that produces it. Birdsong is one of the best-studied cases, because a young male **zebra finch**, "
@@ -70,7 +70,8 @@ S = {2: [('**Neuroethology** studies how nervous systems produce the natural beh
        'can differ from the reason it first evolved.']),
      ("The bat's hearing also shapes the sound the moth makes. Moth clicks near **65 kHz** fall in the band where most bats hear best, so the attacker receives them clearly.",
       ['Three moth subfamilies click **only when touched**.',
-       'Bats often strike prey first with a **wing or tail membrane** and pass it to the mouth before biting, so a click at first contact can still make the bat drop the moth.'])],
+       'Bats often strike prey first with a **wing or tail membrane** and pass it to the mouth before biting, so a click at first contact may still give the bat time to drop the moth.',
+       'In one study, bats dropped **75%** of clicking tiger moths they caught.'])],
  9: [('**Proximate explanations** describe how a behavior is produced and how its machinery develops. In songbirds, that machinery is the **song system**, a set of connected brain **nuclei**, each a '
       'defined cluster of neurons.',
       ['**Area X**, part of the **basal ganglia**, is a song-system nucleus that young birds need in order to learn song.',
@@ -106,18 +107,17 @@ S = {2: [('**Neuroethology** studies how nervous systems produce the natural beh
         "The **center** of each cluster of marks shows where the wasp's memory placed its nest, and the **spread** shows how precisely that memory guided it."]),
       ('Returning wasps search close to the burrow with **small, consistent errors**. Most digging attempts fall within **a few centimeters** of the true entrance, and the spread stays narrow from '
        'one return to the next.',
-       ['Such precision matters to a wasp arriving with **prey heavier than itself**, because each extra attempt costs time and energy.',
-        'Errors of a few centimeters are tiny compared with the distances the wasp flies on each trip.']),
+       ['Median errors were **less than 1 cm** in each direction.', 'Each wasp contributed **fifteen** digging attempts to every test condition.']),
       ('An **ethogram** is a catalog of the full set of behaviors a species performs. Classical ethologists built ethograms by describing each action an animal makes and the situations in which it '
        'occurs.',
        ["Digging at the nest is one entry in the digger wasp's ethogram, along with **hunting, carrying prey and closing the burrow**. Because digging targets the nest itself, it marks the wasp's "
-        'goal more directly than any other action.'])],
+        'goal more directly than any other action.',
+        'Ethograms allow related species to be compared **action by action**.'])],
  13: [('A **landmark** is any object near a goal whose position tells an animal where that goal lies. Cormons and Zeil placed **cork stoppers** 3.5 cm tall around the nests of *Microbembex '
-       'monodonta*, and the wasps learned this arrangement over several trips in and out.',
-       ['Once learned, the whole arrangement was **moved a few centimeters** while the burrow stayed put. Returning wasps began digging where the corks now placed the nest, beside the true '
-        'entrance.']),
-      ('The first dig followed the landmarks, but the wasps were not misled for long. Many flew around the shifted corks for **two to three minutes**, then corrected their position and found the '
-       'real entrance.',
+       'monodonta*, and each wasp learned the arrangement after a **single return** to its nest.',
+       ['The whole arrangement was then **moved a few centimeters** while the burrow stayed put.']),
+      ('Returning wasps first flew around the shifted corks for **two to three minutes**, and their first dig always landed where the corks now placed the nest. They then hovered over that spot, '
+       'flew straight to the real entrance, landed and dug.',
        ['During this **search flight**, the wasp views the scene from new angles.', 'Distant **bushes and the skyline** had not moved, and they pulled the search back to the burrow.']),
       ('Two sources of guidance work at **different scales**. Nearby landmarks set where the wasp first lands, while the **wider scene** settles where the nest really is.',
        ['When the two sources disagree, the result is a **cue conflict**.',
@@ -158,24 +158,24 @@ S = {2: [('**Neuroethology** studies how nervous systems produce the natural beh
        ['In a **simultaneous model**, both kinds of cue belong to **one stored scene** that must match as a whole.', 'The two models make **opposite predictions** when the distant scene is hidden.']),
       ("The wasps' behavior matches the **simultaneous model**. With the far scene blocked, every tested wasp still reached the nest area, yet **none** used the learned cubes standing in plain view.",
        ['Cormons and Zeil take this as support for an earlier proposal, made for a related digger wasp, that homing wasps use distant and local cues **at the same time**.',
-        'Every barrier-tested wasp had followed the cubes in the trial just before.']),
+        'Eight of these ten wasps had followed the shifted cubes in the trial just before.']),
       ('Observations after **heavy rain** fit the same picture. Rain pits the sand and destroys local features around nests, while the **distant scene** stays unchanged.',
        ['After rain, wasps dig persistently over a **broad area** defined by the distant cues and find the burrow by **trial and error**.',
         'Distant cues narrow the search to a **region**, and local cues within an intact scene narrow it to a **point**.'])],
- 18: [('A wasp could in principle find its nest by **smell, touch, sound or sight**. Earlier researchers proposed that wasps feel the **looser sand** over a burrow or smell the nest itself.',
+ 18: [('A wasp could in principle find its nest by **smell, touch, sound or sight**. Earlier researchers proposed that digger wasps feel the **looser sand** over a burrow, and desert ants follow a '
+       'plume of **carbon dioxide** from their nest.',
        ['A wasp might also sense **airflow** from the tunnel, or **echoes** of its own wingbeats over the hollow burrow.',
         'Each possibility predicts a different place for the wasp to search when part of the information is removed.']),
-      ('Cormons and Zeil covered nests with **plexiglass, paper, cloth and frames**. These covers hid **sand relief**, the small variations in surface shape around a nest, along with odors, sound '
-       'and vibration.',
+      ('Cormons and Zeil covered nests with combinations of **plexiglass, paper, cloth and frames**. Different combinations hid **sand relief**, the small variations in surface shape around a nest, '
+       'along with odors, sound and vibration.',
        ['Under every cover, wasps still searched **within a few centimeters** of the entrance.', 'Covers raised **0.3 cm and 0.6 cm** above the sand gave the same accurate search.']),
       ('The visible surroundings supply **all the information** the wasp needs for the final approach. Smell, touch and sound play **no measurable part** in pinpointing the entrance.',
-       ['Wasps and bees have large **compound eyes** with wide fields of view. These eyes capture almost the whole scene at once, which suits navigation by **remembered views**.',
-        'Their many small lenses give a coarse image but excellent detection of position and movement across the whole view.'])],
+       ['Wasps and bees have large **compound eyes** with wide fields of view. These eyes capture almost the whole scene at once, which suits navigation by **remembered views**.'])],
  19: [('A transparent tray sealed over the nest removes **every nonvisual cue**. Cormons and Zeil placed an inverted tray, **5.9 × 5.9 cm** and **3.4 cm** high, over each hidden nest and pressed its '
        'walls into the sand.',
        ['The seal blocked **odor** and **air** escaping from the burrow.',
         'The **clear plastic** kept the whole visual scene available to the wasp.',
-        'Pressing the walls into the sand left no gap through which odor could leak.']),
+        'Water poured along the sides soaked into the sand and tightened the seal.']),
       ("Returning wasps dug **over the entrance**, away from the tray's edges. The edges are where odor or air escaping from a burrow would be **strongest**.",
        ['A wasp guided by smell or airflow would have searched along the edges. Instead, the wasps centered their digging over the **sealed entrance**.']),
       ("**Sensory sufficiency** means that one source of information is enough to support a behavior. **Vision** suffices for the last centimeters of the wasp's homing journey.",
@@ -347,7 +347,7 @@ S = {2: [('**Neuroethology** studies how nervous systems produce the natural beh
       ('Pupils **shortened** syllables that were unusually long. A tutor syllable lasting about **367 ms** on average was copied at about **243 ms**, while syllables shorter than about **230 ms** '
        'were copied close to their original length.',
        ['In normal zebra finch song, most syllables fall well below that 230 ms mark. The pupils left normal-length syllables alone and trimmed only the **extreme ones**.',
-        'Shortening the long syllables moved them back into the normal range.']),
+        'Shortening the long syllables moved them **toward** the normal range.']),
       ("The pupils took their material from the tutor and **edited** it as they learned. Every syllable they sang could be traced to the tutor's song, yet the abnormal features were pulled toward "
        '**normal values**.',
        ["As a result, a pupil's song sounded more like **wild-type** song than its tutor's did.", 'The young brain brings its own rules to learning.'])],
@@ -383,24 +383,24 @@ S = {2: [('**Neuroethology** studies how nervous systems produce the natural beh
        'learning rather than genes.',
        ['Wild birds show the same process. Neighboring populations of one species can sing distinct local **dialects**, each passed from older to younger birds.',
         'Learned song can therefore change much faster than genes, which take many generations to shift.'])],
- 40: [('Wild-type song also re-emerges in a **social colony**. Fehér and colleagues founded an acoustically isolated colony with an **isolate male** and females, so normal adult song was absent from '
-       'the start.',
+ 40: [('Wild-type song also re-emerges in a **social colony**. Fehér and colleagues founded an acoustically isolated colony with **one isolate male and three unrelated females**, so normal adult '
+       'song was absent from the start.',
        ['New males hatched in the colony learned from the birds around them.',
-        'Their songs were recorded over **two years**.',
+        "Their songs were followed across the colony's first **five clutches**.",
         'Female zebra finches do not sing, so only the males provided song models.']),
       ('Colony songs moved toward **wild-type** characteristics across successive clutches. The change paralleled the change seen in the controlled **tutor-pupil lineages**.',
        ['**Rhythm** approached the normal pattern especially quickly.',
         'Other features changed more **gradually** across generations.',
-        'By the later clutches, colony song came close to the song of normal colonies in most measured features.']),
+        "Colony juveniles also copied their **siblings' syllables** and the females' **long calls**, which made their songs more complex."]),
       ('Social life in a colony offers several routes for shaping song. Young males can hear **many tutors** and choose among them, and **females** respond to male song.',
-       ['Female preferences can favor some songs over others.', 'With all these extra influences, the colony still converged on the **same wild-type endpoint** as the one-to-one lineages.'])],
+       ['Female preferences can favor some songs over others.', 'Despite this social complexity, the colony moved toward wild-type song much as the one-to-one lineages did.'])],
  41: [('Isolate song is the output of an **inherited learning system** that received no model. The genome supplies **copying biases** and a range of acceptable features, rather than a finished song.',
        ['Species-typical song appears when those biases act **repeatedly** on song material.',
         "The pupils' edits reveal this inherited rule, because they appear even when the **model is abnormal**."]),
       ("Fehér and colleagues call wild-type song a **multigenerational phenotype**. It is partly encoded in the birds' **genes** and partly in the **social environment**, and it needs several "
        'learning generations to be fully expressed.',
        ['Learning carries the change along the lineage, while biases shared by all the birds set **where it ends**.',
-        'Human language shows a similar interplay, since each child learns it from speakers who learned it themselves.']),
+        'The authors compare this to **deaf children in Nicaragua**, who created a new sign language without an existing model to copy.']),
       ('**Ontogeny** can extend beyond one lifetime. Birds with the same inherited predispositions sing isolate song in one generation and near wild-type song a few generations later.',
        ["Each bird's song depends on what its **tutor** learned, which depended on the tutor's own tutor.",
         "Part of every zebra finch's song is therefore inherited from earlier tutors rather than from its parents."])],
@@ -429,7 +429,7 @@ S = {2: [('**Neuroethology** studies how nervous systems produce the natural beh
        ['Labeling the protein with **fluorescent antibodies** showed weaker FoxP2 in the same tissue.',
         'An injection in the opposite half of the brain gave a matched comparison **within the same bird**.']),
       ('The treated region covered about **one fifth of Area X**. Lowering FoxP2 in this fraction of the nucleus was enough to change how the birds **learned** their songs.',
-       ['Most of the infected cells were **neurons**, the cell type that makes FoxP2 in this nucleus.']),
+       ['Infected cells included the FoxP2-positive **spiny neurons**, the most common cell type in Area X.']),
       ('Area X belongs to a **basal ganglia loop** for song learning called the **anterior forebrain pathway**. The loop runs from Area X through the **thalamus** to the nucleus **LMAN** and back to '
        'Area X.',
        ['This pathway is needed for **learning** song, while a song already learned can be sung without it.',
@@ -442,7 +442,8 @@ S = {2: [('**Neuroethology** studies how nervous systems produce the natural beh
       ('Destroying Area X produces a **different song** from lowering FoxP2. Young birds whose Area X is destroyed sing **unusually long syllables** in a **jumbled order**.',
        ['Knockdown birds instead **left syllables out** and copied others imprecisely.', 'The two distinct patterns show that FoxP2 shapes the **function** of surviving neurons.']),
       ('In Area X, FoxP2 is made by **spiny neurons**, the main cell type of the basal ganglia. These neurons receive signals about the **song being sung** and about **reward**.',
-       ['FoxP2 regulates genes that shape how these neurons **adjust their connections**.', 'Lower FoxP2 is thought to change how efficiently those connections are tuned during learning.'])],
+       ['Combining these two signals is a **candidate mechanism** for tuning song toward the tutor model.',
+        'Haesler and colleagues propose that FoxP2 levels in these neurons influence this tuning during learning.'])],
  46: [("**Imitation completeness** is how much of the tutor's song appears in the pupil's song. A **similarity score** summarizes how much tutor material each pupil reproduced.",
        ['Among pupils that shared the same tutors, mean scores were about **62** for knockdown birds and **83** for controls.',
         'Because the tutors were the same, the gap traces to **FoxP2**, not to tutor quality.']),
@@ -453,7 +454,7 @@ S = {2: [('**Neuroethology** studies how nervous systems produce the natural beh
       ('Completeness depends on two steps of learning. A young bird must first **memorize** the tutor song and then **reproduce** each part through practice.',
        ['A syllable can go missing if it is never stored, or if practice never brings it into the song.',
         "A normally tutored zebra finch copies **most** of its tutor's motif.",
-        "Female zebra finches prefer well-learned songs, so complete copying matters for a male's **mating success**."])],
+        'The syllables that knockdown birds omitted did not differ acoustically from the ones they learned.'])],
  47: [("**Imitation accuracy** measures how precisely a copied syllable matches the tutor's version. Accuracy applies only to syllables the pupil copied, while completeness concerns **which** "
        'syllables were copied at all.',
        ['Among birds sharing tutors, accuracy averaged about **72** after knockdown and **74** in controls.', 'A score of 100 would mean a perfect copy.']),
@@ -498,14 +499,14 @@ S = {2: [('**Neuroethology** studies how nervous systems produce the natural beh
        'cycle**.',
        ['Poláček and colleagues studied this in **tree sparrows**, *Passer montanus*, which nest in holes and nest boxes.',
         'Tree sparrows are common across Europe and Asia.',
-        'Readiness to clean the nest is one of many behaviors that shift with breeding hormones.']),
+        'Tree sparrow pairs usually raise **three broods** a year, laying about **five eggs** each time.']),
       ('The researchers placed flat cardboard objects in nests during **egg laying** and **incubation**. The objects varied one feature at a time around a standard **19.4 mm** egg shape, the size of '
        'a sparrow egg.',
        ['Other objects differed in **size, color or shape**.', 'Most objects were removed within **an hour**, and the timing depended on both the object and the breeding stage.']),
       ('Flat objects make removal **physically easy**. A real egg is round and smooth, and a small bird must grasp it in its bill or puncture the shell to move it.',
        ['A flat card can be picked up and carried with little effort.',
         'Removing foreign material is part of **nest sanitation**, the housekeeping that keeps a nest clean and hard for predators to find.',
-        'Clearing debris also removes material that can harbor nest parasites.'])],
+        'Tinbergen found that **black-headed gulls** also remove white, shell-like objects from their nests.'])],
  52: [("**State dependence** means that the effect of a stimulus changes with the animal's condition. Tree sparrows received flat egg-like objects about **15.0, 19.4 or 23.3 mm** long, alike in "
        'material and appearance.',
        ['During **egg laying**, larger objects were removed **fastest**.',
@@ -521,19 +522,19 @@ S = {2: [('**Neuroethology** studies how nervous systems produce the natural beh
        'all of standard size.',
        ['**Lightness**, how light or dark an object looks, was the only feature that differed.',
         '**White** objects were removed faster than dark ones.',
-        'Tree sparrow eggs are pale and heavily speckled with brown.',
+        'Tree sparrow eggs have a light background with brown spots, and their color varies strongly from one female to another.',
         'Colors ranged from white through the natural egg color to dark.']),
       ("Removal speed followed each object's **own lightness**. How closely an object matched the bird's own eggs made little difference.",
        ['The birds responded to **brightness itself** rather than comparing the object with their clutch.']),
       ('Fast removal of pale objects fits **nest sanitation** rather than egg recognition. Parents remove **eggshell fragments** and nestling **faecal sacs**, and both are pale.',
        ['A faecal sac is a packet of nestling droppings wrapped in a membrane, which parents carry away to keep the nest clean.',
         'White objects resemble this waste, so the quick response matches a **cleaning task**.',
-        'Pale material stands out in a dark nest cavity, where tree sparrows usually breed.'])],
+        'Egg color and size differ so much between females that **88%** of eggs could be matched to the right clutch.'])],
  54: [("An **adaptive explanation** traces a trait's evolution to consequences that favored it. **Brood parasites**, such as **cuckoos**, lay their eggs in other birds' nests, and hosts that remove "
        "those eggs avoid raising the parasite's young.",
        ['Poláček and colleagues asked whether egg removal could have evolved from **nest sanitation**.',
         'A cleaning behavior that already clears foreign objects could be **refined** into a defense against parasite eggs.',
-        'The **common cuckoo** is the best-known brood parasite in Europe, and its eggs often resemble those of its host.']),
+        "In tree sparrows, the parasites are **other tree sparrows**, which lay eggs in their neighbors' nests."]),
       ('**Shape** made little difference to removal. **Square** and **egg-shaped** objects of the same area and color were removed at similar speeds.',
        ['The birds treated both shapes as **foreign material** to be cleared.']),
       ('Real eggs added to a nest were usually **incubated** rather than thrown out. The general tendency to remove foreign objects was strong, while specific rejection of egg-shaped objects was '
@@ -551,8 +552,8 @@ S = {2: [('**Neuroethology** studies how nervous systems produce the natural beh
        'egg.',
        ['The birds were clearly **ready to clear** their nests.',
         'The physical difficulty of **grasping a rounded egg** was the main obstacle to ejection.',
-        'Hosts unable to remove a parasite egg sometimes desert the nest or build a new floor over the clutch instead.']),
-      ('Breeding stage and sex also shaped removal. **White** objects went fastest during **incubation**, the stage when parents clean the nest most.',
+        'In the same experiment, three pairs **deserted** the nest at once, and one pair built a **new nest on top** of the clutch.']),
+      ('Breeding stage and sex also shaped removal. **White** objects went fastest during **incubation**, as hatching and its eggshells draw near.',
        ['**Females** removed objects in **21 of 22** opportunities, while **males** did so in **4 of 11**.'])],
  56: [('An **effector** is a structure that produces an action, such as a muscle, a gland or a specialized body part. In moths, the effectors for anti-bat sound are **modified parts of the body '
        'surface**.',
