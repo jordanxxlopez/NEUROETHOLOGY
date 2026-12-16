@@ -1,0 +1,607 @@
+# Lecture 3 Version 4 final text: 3 teaching main bullets per slide, each with teaching sub-bullets.
+from content_l3_v4 import TITLES, TAKEAWAYS
+
+S = {2: [('An approaching predator **pushes air ahead of its body** before it makes contact with its prey. The American cockroach, *Periplaneta americana*, answers such air currents with an **escape '
+      'response**: a rapid turn away from the source followed by running.',
+      ['**Camhi and colleagues** filmed attacks by the toad *Bufo marinus* and measured the air moving near the cockroach.', "Cockroach movement often began **before the toad's tongue** emerged."]),
+     ('The detectors for this airflow sit on the **cerci**, a pair of appendages at the rear of the abdomen. Each cercus carries **wind-sensitive hairs** whose sensory neurons send their axons into '
+      'the abdominal nerve cord.',
+      ['Cockroaches can distinguish currents from the **left and right** and turn away from the source.',
+       "The cerci are the cockroach's main **wind detectors**, one on each side of the rear of the body."]),
+     ('The cockroach escape system is one of the best-understood **sensorimotor circuits** in any animal. A small set of identified neurons links the hairs on the cerci to the legs, and each neuron '
+      'can be **recorded and manipulated** in the living animal.',
+      ['The same few cells can be found and named in **every individual**.'])],
+ 3: [('**Camhi and Tom** delivered controlled **wind puffs** to adult cockroaches standing on a flat surface, varying the angle of the puff around the body. **High-speed film** separated the first '
+      'rotation of the body from the running that followed.',
+      ['The puff reached the cerci at about **2 m/s**.', "Wind direction was defined relative to the animal's **body axis** at the moment of stimulation."]),
+     ('The **initial turn** generally carried the body **away from the wind source**. The size of that turn depended on the angle of the puff, so the first movement already encodes the **direction '
+      'of the threat**.',
+      ['Wind from the front drew a large turn, and wind from behind a smaller one, because a smaller rotation already points the animal away.',
+       'Wind from the **side** drew turns of intermediate size.']),
+     ('After the turn the cockroach **runs**, and its path can include **reversals** and further changes in direction. The turn and the run are distinct phases of escape with different degrees of '
+      '**stereotypy**.',
+      ['The turn is fast and closely tied to wind direction.', 'The running phase is **more variable** and can continue for many body lengths.'])],
+ 4: [("During filmed **toad attacks**, the cockroach usually began escaping with a **rapid pivot** away from the approaching predator. The relation between the toad's position and the first turn "
+      'matched the relation found with **laboratory wind puffs**.',
+      ["Camhi and colleagues measured the **toad's angle** relative to the cockroach and the animal's first body rotation.",
+       'A toad strikes with its **sticky tongue**, so escape must begin before the tongue reaches the prey.']),
+     ('The pivot comes from the **legs pushing in different directions** while the body stays in place. A cockroach rotates nearly on the spot before it begins to run.',
+      ['A **pivot** points the body away from the threat within a fraction of a second.', 'Only after the pivot does the animal **accelerate** away.']),
+     ('Agreement between natural attacks and controlled puffs ties the **laboratory response** to **predator avoidance**. The same directional rule governs both, so the wind stimulus captures what '
+      'matters in a real encounter.',
+      ['Toads hunt cockroaches at night, when **vision** is of little help to the prey.', 'Airflow gives the cockroach a warning that works **in darkness**.'])],
+ 5: [('Camhi and colleagues covered the cerci with **wax** to stop the sensory hairs from moving. These cockroaches **escaped toad attacks far less often** than untreated animals.',
+      ['The wax left the cerci in place but **immobilized** the hairs on them.',
+       'Treated animals were often **captured** before they moved.',
+       '*Bufo marinus*, the **cane toad**, eats almost any small animal it can swallow.']),
+     ("Wax placed on an abdominal **sternite**, one of the plates of the body's underside, did **not** reduce escape. The loss of escape therefore came from **silencing the cercal hairs**, not from "
+      'handling or the wax itself.',
+      ['A control treatment of this kind repeats the procedure on a **neighboring structure** that is irrelevant to the response.',
+       'Sternites form the **underside** of each abdominal segment, close to the cerci.']),
+     ('The **cercal hairs** are the main early warning system against toads. Without them, the cockroach loses the head start that airflow normally gives it.',
+      ['Escape that begins **too late** fails against a fast tongue strike.', 'Other senses, such as **vision** and **vibration**, could not make up for the missing hairs during an attack.'])],
+ 6: [("Airflow recorded during a toad's approach **rose before the tongue emerged**. Cockroaches began moving, on average, about **17 ms before** the tongue appeared.",
+      ["The toad's body and head push air forward as it **lunges**.", 'That air reaches the cockroach ahead of any contact.']),
+     ('Controlled puffs showed a delay of about **58 ms** from wind arrival to the first movement. Combining the two numbers, Camhi and colleagues estimated that a useful airflow signal arrives '
+      'roughly **75 ms before** the tongue strike.',
+      ['A **latency** is the delay between a stimulus and the response it causes.',
+       'That latency includes sensing, conduction along the nerve cord, and activation of the **leg muscles**.',
+       'A 75 ms head start exceeds the time the cockroach needs to **begin** its turn.']),
+     ('Restrained cockroaches responded to air moving at only about **0.003 m/s**, a few millimeters per second. Such **sensitivity** allows the animal to detect the faint current a predator '
+      'produces early in its approach.',
+      ['A current this slow is too faint for human **skin** to detect.', 'Ordinary drafts also move the hairs, so the circuit must tell **threats** from background air.'])],
+ 7: [('A body moving through air **displaces the air in front of it**, so a current spreads ahead of an approaching predator. **Filiform hairs** are long and light, and the **drag** of even a faint '
+      'current deflects them.',
+      ['In *P. americana* these hairs are about **0.7 mm** long.', '**Longer hairs** respond best to wind **velocity**, and **shorter hairs** to wind **acceleration**.']),
+     ('The **acceleration** component of a puff, its sudden build-up, is what initiates the escape turn. **Phasic** interneurons with the **largest axons** fire at high rates to that acceleration '
+      'and activate the thoracic motor regions.',
+      ['A **phasic** neuron fires mainly at the onset of a stimulus.', 'A gust that builds **suddenly** is a stronger trigger than a steady breeze of similar speed.']),
+     ('**Tonic** interneurons with **smaller axons** respond to the steady **velocity** of the wind. They are thought to guide the **running phase** that follows the turn and to supply wind '
+      'information during **flight**.',
+      ['A **tonic** neuron keeps firing for as long as the stimulus lasts.', 'An accelerating flow, such as the air pushed by a lunging toad, engages the **phasic** pathway that starts escape.'])],
+ 8: [('The earliest escape turn depends on **different movements of the two hind legs**. **Protraction** moves a leg forward relative to the body, and **retraction** moves it backward.',
+      ['A foot held on the ground can also act as a **pivot** around which the body rotates.',
+       'The hind legs are the **longest** legs of the cockroach.',
+       'A leg that retracts pushes its side of the body **forward**, and one that protracts pulls its side **back**.']),
+     ('For wind arriving near the **front** on the same side as a hind leg, that leg usually **retracted**. Wind from farther **behind** on that side favored **protraction** of the same leg.',
+      ['On the opposite side, wind from behind often left the foot **planted** as the body rotated.', 'Each wind angle therefore produces its own **combination** of leg movements.']),
+     ('These combinations appear at the **very start** of the response. The nervous system translates wind direction into a **coordinated motor pattern** across the legs rather than a uniform '
+      'increase in speed.',
+      ['The legs on the two sides push in **opposite directions**, which turns the body like a vehicle with tracks running in reverse.',
+       'The **middle and front legs** also contribute to the rotation.'])],
+ 9: [('A **filiform hair** is a slender sensory hair that air movement deflects. Each hair is served by a single **receptor neuron** at its base, whose **axon** carries impulses to the **terminal '
+      'abdominal ganglion**, a cluster of neurons at the rear of the nerve cord.',
+      ['A **synapse** is the contact through which one neuron influences another.',
+       'Inside the terminal ganglion, the hair axons make synapses onto **wind-sensitive interneurons**.',
+       'Each receptor neuron has a single **dendrite** at the base of its hair.']),
+     ('The wind-sensitive hairs are concentrated on the **ventral surface** of each cercus. Camhi and Tom covered that surface with an adhesive and **abolished** detectable turns to their wind '
+      'puffs.',
+      ['Covering the **dorsal**, or upper, surface left directional responses largely **intact**.', 'Adhesive pins the hairs so they cannot **swing**.']),
+     ('The hair field grows as the animal develops. A newly hatched nymph has only a **handful** of wind-sensitive hairs on each cercus, yet it already performs organized escape.',
+      ['An **instar** is a developmental stage between two molts.', 'New hairs are added at each molt, and each hair keeps its own **identified** sensory neuron.'])],
+ 10: [('Covering different surfaces of the cercus has **different effects**. The **ventral** hairs detect the airflow, so covering the upper surface leaves most of the sensory field exposed.',
+       ['Camhi and Tom compared the two coverings using the **same wind puffs**.', 'Both coverings used the **same adhesive**, so the material itself was identical in each test.']),
+      ('**Ventral covering** eliminated detectable responses across all wind directions tested. **Dorsally covered** cockroaches still turned in relation to the angle of the puff.',
+       ['The adhesive itself therefore did not abolish escape.', 'Escape depends on the **exposed ventral hair field**.']),
+      ('The ventral hair field is the **entry point** of the wind pathway. Everything the escape circuit knows about wind direction begins with deflection of these hairs.',
+       ['Hairs on the ventral side face the ground and the air close to it, where a **ground predator** such as a toad pushes its current.',
+        "Each hair's position on the cercus also contributes to the **directional information** it carries.",
+        'The location of a sensory field on an appendage determines which **air currents** it samples.'])],
+ 11: [('Camhi and Tom **rotated the cerci** while keeping the wind source fixed. The hair field then sampled the airflow at a **different angle** from its usual one.',
+       ['The two cerci were rotated by **different amounts**, so the shift was not a perfectly rigid turn of the whole detector.',
+        "Rotation turns the hair field so that each hair's plane of movement points in a **new direction** relative to the body.",
+        'Rotating the cerci changes the **input** without touching the central circuits or the legs.']),
+      ('**Clockwise** rotation of the cerci shifted the relation between wind direction and turning by about **65°**. The cockroach still escaped, but in a direction that matched where the rotated '
+       'cerci reported the wind.',
+       ['The **geometry** of the receptors determines the direction of the turn.', 'It does more than decide **whether** an escape begins.']),
+      ('Direction is therefore read from the **pattern of activity** across the hair field. The nervous system assumes each hair sits in its normal orientation, so moving the cerci **misleads** the '
+       'circuit about where the wind came from.',
+       ['Errors caused by rotation reveal that the cerci carry a **directional code**.', 'That code is passed on to the interneurons that drive escape.'])],
+ 12: [('A filiform hair sits in a **socket** that allows it to swing more easily along one axis than along others. Deflection along that axis stretches the **dendrite** of the receptor neuron at its '
+       'base, opening **mechanically gated ion channels** and producing spikes.',
+       ["Each receptor therefore fires best to wind blowing along its hair's **plane of movement**.", 'Wind from the opposite direction along the same axis **inhibits** the receptor.']),
+      ('Hairs on a cercus have their planes of movement oriented in **different directions**, so any one puff activates a **characteristic subset** of receptors. Each cercus also responds more '
+       'strongly to wind from its **own side**.',
+       ['In uninjured cockroaches, the left cercal nerve responded about **39%** more strongly to puffs from the left than from the right.',
+        'The two cerci thus give **complementary views** of the same current.']),
+      ('The nervous system reads direction from **which hairs are active**. Rotating the cerci keeps that reading rule but changes which hairs a given wind activates, so the animal turns as if the '
+       'wind came from a **shifted direction**.',
+       ["The hair's **mechanics** set its direction preference before any neuron is involved."])],
+ 13: [('An **afferent** is a neuron that carries sensory information toward the central nervous system. **Olsen and Triblehorn** recorded the combined activity of filiform afferents in the **cercal '
+       'nerves** of three cockroach species.',
+       ["The species were *P. americana*, the death's-head cockroach *Blaberus craniifer*, and the Madagascar hissing cockroach *Gromphadorhina portentosa*.",
+        'These species differ in whether wind evokes **escape** and whether they can **fly**.']),
+      ('An **extracellular electrode** on the nerve picks up the summed activity of many axons. Averaging **60 responses** to each puff reveals the activity that recurs on every presentation.',
+       ['**Asynchronous** activity cancels out in the average, while **synchronous** activity forms peaks.', 'The averaged signal is called a **cercogram**.']),
+      ('Wind puffs lasted **250 ms**, and each of **eight velocities** was presented in random order. A **baffle** and a gap in the tubing kept vibration from the valve away from the preparation.',
+       ['A tube packed with **coffee stirrers** smoothed the airflow into a steady stream.', 'A **zero-wind** condition measured spontaneous activity and any response to the valve itself.'])],
+ 14: [('Olsen and Triblehorn varied wind speed from about **1 to 250 cm/s**. The **stimulus–response curve** describes how the size of the neural response changes as stimulus strength rises.',
+       ['Afferent responses generally **grew** with wind velocity in all three species.', 'Each velocity was presented **60 times** in a row, two seconds apart.']),
+      ('The analysis separated the **first 100 ms** of each puff from the **following 150 ms**. The onset response carries the **acceleration** of the wind, which starts escape, while the later '
+       'window carries its steady **velocity**.',
+       ['During the later window all three species encoded velocity similarly up to about **200 cm/s**.', 'Their **dynamic ranges** in that window were 86 to 101 cm/s.']),
+      ('*B. craniifer* showed a **larger dynamic range** during the first 100 ms and greater sensitivity below **180 cm/s**. The **dynamic range** is the span of wind speeds over which the response '
+       'keeps changing.',
+       ['A rising population signal can come from more receptors responding, more spikes per receptor, or **tighter timing** among them.',
+        'All three contribute to how strongly the next stage is driven.',
+        'Faster wind deflects each hair **farther** and for longer.'])],
+ 15: [('The averaged afferent response has a **structured shape** with distinct peaks. A **first positive peak** marks the wind reaching the cerci, and at higher speeds a **second positive peak** '
+       'follows.',
+       ['The second peak appeared at **51 to 70 cm/s** in *P. americana* and at **71 to 90 cm/s** in the other two species.', 'The gap between the two peaks **shortened** as wind speed rose.']),
+      ('In *B. craniifer* the second peak was **larger** than the first in 41 of 42 responses, often **two to four times** larger. In *P. americana* the first peak was larger or equal in 34 of 42.',
+       ['*G. portentosa* had two peaks of similar, **smaller** size.', 'Peak size depends on how many afferents fire **together** at that moment.']),
+      ('Olsen and Triblehorn propose that the large second peak in *B. craniifer* reflects **more synchronous** firing among its afferents. **Synchrony** means that many neurons fire at nearly the '
+       'same moments.',
+       ['The second peak may mark the wind reaching its **peak velocity**.',
+        'Its timing tracked wind acceleration, which reaches peak velocity **sooner** in faster puffs.',
+        'The authors also considered that the two peaks could come from two **different groups** of afferents.'])],
+ 16: [('Each spike arriving at a synapse produces a brief **postsynaptic potential** that decays within milliseconds. Potentials arriving close together add before they decay, a process called '
+       '**temporal summation**.',
+       ['Widely spaced potentials largely **decay independently**.']),
+      ('Many afferents **converging** on one interneuron combine the same way across cells. When they fire **in synchrony**, their potentials coincide and are more likely to carry the interneuron '
+       'past **threshold**.',
+       ['The same number of spikes spread out in time has a **weaker** effect.',
+        'Olsen and Triblehorn list **afferent number**, **spikes per afferent** and **synchrony** as the three features that set interneuron activation.']),
+      ('Synchrony gives a species with **fewer hairs** a way to drive its interneurons strongly. The large second afferent peak in *B. craniifer* coincided with **longer-lasting high firing** in its '
+       'interneuron population.',
+       ['Synapses between afferents and interneurons can also **facilitate** or **depress** with use.',
+        'That change is controlled by **nitric oxide**, a retrograde signal sent back from the interneuron.',
+        "Synchrony also sharpens the **timing** of the interneuron's response."])],
+ 17: [('The three species differ sharply in **cercal organization**. *P. americana* has about **200** filiform hairs per cercus, *B. craniifer* about **60**, and *G. portentosa* about **20**, a '
+       '**tenfold** range across the three species.',
+       ['*P. americana* cerci are long relative to its body, about **19%** of body length.',
+        'In the larger two species, they are about **9%** and **3%**.',
+        '*G. portentosa* has **11** cercal segments, *B. craniifer* 15 and *P. americana* 18.']),
+      ('*G. portentosa* produced the **weakest** afferent responses, matching its small hair population. *B. craniifer*, with less than a third as many hairs, produced responses that **matched or '
+       'exceeded** those of *P. americana*.',
+       ['Up to **140 cm/s**, the onset responses of *B. craniifer* and *P. americana* were similar.', 'In the later 150 ms, *B. craniifer* responded **more strongly**.']),
+      ("A sensory signal's strength depends on **each receptor's output** as well as on how many receptors there are. More spikes per afferent and **greater synchrony** can make up for a smaller "
+       'hair population, as they do in *B. craniifer*.',
+       ['*B. craniifer* can **fly**, and cercal wind signals help maintain flight.', '*G. portentosa* **lacks wings** entirely.'])],
+ 18: [('A sensory pathway can act as an **on/off switch**, signaling only that a stimulus crossed a threshold, or as a **dimmer**, grading its output over many intensities. The **dynamic range** '
+       'reveals which job a pathway does.',
+       ['A narrow range means the response **saturates** quickly.']),
+      ('**McGorry and colleagues** found that the two species with **strong terrestrial escape**, *P. americana* and the German cockroach *Blattella germanica*, had the **narrowest** interneuron '
+       'dynamic range at wind onset. Their ranges were about **31 and 24 cm/s**, roughly half the 55 to 56 cm/s of the other two species.',
+       ['Interneuron firing in the escaping species peaked at **600 to 700 spikes/s** within 25 ms of wind onset.',
+        'For starting an escape, **knowing that** a sudden gust occurred matters more than knowing its exact speed.']),
+      ('During the **later 150 ms**, *P. americana* interneurons barely encoded wind speed at all, with a dynamic range of about **3 cm/s**. *B. germanica* and *G. portentosa* kept encoding velocity '
+       'over a wider range.',
+       ['In *B. germanica* the response rose **linearly** and never plateaued.', 'Steady airflow carries different information, such as the **self-generated wind** of flight.'])],
+ 19: [('The **terminal abdominal ganglion** is a cluster of neuron cell bodies and connections at the rear of the **ventral nerve cord**. Cercal sensory axons enter it and contact **wind-sensitive '
+       'interneurons** there.',
+       ['An **interneuron** connects neurons within the nervous system rather than serving a receptor or muscle directly.']),
+      ('The afferents connect to the interneurons **monosynaptically**, through a single synapse. Each filiform receptor projects to **several interneurons** with similar properties, which preserves '
+       'information about **direction, velocity and acceleration**.',
+       ['Sensory neurons from each cercus contact interneurons on **both sides** of the ganglion.']),
+      ("An interneuron's output also depends on its own **membrane properties**. Interneurons are classed as **phasic**, **tonic** or **phasic-tonic** by how their firing changes during a steady "
+       'stimulus.',
+       ['**Spike-rate adaptation**, a decline in firing during a lasting stimulus, may depend on **sodium- or calcium-activated potassium channels**.',
+        'Olsen and Triblehorn found that transfer at this first synapse was similar in *P. americana* and *G. portentosa* but **different** in *B. craniifer*.'])],
+ 20: [('A **giant interneuron**, or GI, has a large **axon** that carries activity forward through the abdominal nerve cord. Its **dendrites** receive cercal input in the terminal ganglion, and its '
+       'axon carries spikes away toward the thorax.',
+       ['**Dendrites** receive and combine incoming signals.', 'The **axon** carries propagated impulses away from that input region.']),
+      ('An **action potential**, or spike, is a brief electrical impulse that travels along the axon. GI spikes reach the **thoracic ganglia**, which contain the premotor and motor circuits of the '
+       'legs.',
+       ['A **premotor** neuron influences motor neurons.', '**Motor neurons** send axons to the muscles and drive their contraction.', 'The thoracic ganglia control the **three pairs of legs**.']),
+      ('In *P. americana* the largest nine axons of the abdominal connective, many of them wind-sensitive interneurons, take up as much as **31%** of its cross-section. The giants with the widest '
+       'axons run in the **ventral intermediate tract**.',
+       ['Smaller wind-sensitive interneurons run in the **dorsal intermediate tract**.',
+        'The dorsal tract carries the **tonic** pathway that supplies wind information to the flight **central pattern generator**.'])],
+ 21: [('A spike travels by spreading current ahead of itself inside the axon until neighboring membrane reaches **threshold**. Internal resistance falls as the axon **widens**, so current spreads '
+       'farther and **conduction speed** rises with diameter.',
+       ['Insect giant axons lack **myelin**, so diameter is their main route to speed.']),
+      ('Giant interneurons gain speed this way along the long path from the terminal ganglion to the **thoracic motor circuits**. Their size also makes them easy to identify, because **extracellular '
+       'spike amplitude** grows with axon diameter.',
+       ['Recordings can therefore link the **largest units** to the **phasic** interneurons that start escape.',
+        "In McGorry's recordings, the two largest units in every species responded **phasically**."]),
+      ('The giants are one link in a **short chain**: one synapse from receptor to giant, a fast ascending axon, then premotor and motor neurons. That chain brings the first leg movement within '
+       "**tens of milliseconds** of the air current's arrival.",
+       ['A short chain with few synapses minimizes **synaptic delay**, which adds roughly a millisecond at each connection.',
+        "The path from cercus to thorax spans most of the cockroach's **body length**."])],
+ 22: [('Directional escape relies on **three identified ventral giant interneurons** on each side of the nerve cord, called **GI1, GI2 and GI3**. **Bilateral** organization means a matching set of '
+       'neurons sits on the left and on the right.',
+       ['Each is a **single identified** cell, not a group of similar neurons.',
+        'Their axons run in the **ventral intermediate tract** toward the thorax.',
+        'Four **dorsal** giant interneurons, GI4 to GI7, form a separate group.']),
+      ('Each of the six cells has its own **directional response profile**. A **receptive field** describes which wind directions excite a neuron and how strongly.',
+       ['Right **GI3** prefers wind from the **front right**, around 30° to the right, while right **GI2** prefers the **right rear**.']),
+      ('Activity spread across the six cells carries more information than a spike in any one of them. **Levi and Camhi** manipulated single identified GIs in adult cockroaches to learn how this '
+       '**distributed activity** sets the turn.',
+       ['Their two companion papers appeared together in the *Journal of Neuroscience* in **2000**.',
+        'They used **adult male** cockroaches for both studies.',
+        'Recording one identified cell in many animals gives data that are **comparable** from animal to animal.'])],
+ 23: [('The response profiles of GI1, GI2 and GI3 **overlap**, yet each cell responds most strongly over a **different range** of wind angles. A **preferred direction** is the direction that drives '
+       'a cell most strongly.',
+       ['A puff from the side activates cells whose preferred directions lie both **ahead of it** and **behind it**.',
+        "Each cell's response falls off **gradually** as the wind moves away from its preferred direction."]),
+      ('The **relative activity** across the cells therefore carries information about where the source lies. A puff from the front right drives right GI3 hardest, while a puff from the right rear '
+       'shifts activity toward **right GI2**.',
+       ['The same puff drives each cell to a **different** level.', 'Cells on the side facing the wind fire **more** than their partners on the far side.']),
+      ('Overlapping profiles let a few neurons represent a **continuous range** of angles. Wind between two preferred directions activates both cells at intermediate levels.',
+       ["Changing one cell's activity while the wind stays the same shifts the pattern the motor system receives.",
+        'That shift allows experimenters to test **how the pattern is read**.',
+        'Six cells with **broad, overlapping** tuning cover every direction around the body.'])],
+ 24: [('A broadly tuned neuron responds similarly to wind from **two directions** on either side of its preferred direction. Its firing also rises with **wind strength**, so a weak puff on its '
+       'preferred axis and a stronger puff off it can give the same spike count.',
+       ["A single cell's spike count therefore cannot specify the **source angle** by itself."]),
+      ('Comparing several neurons removes that **ambiguity**. Each source angle produces a distinct **ratio** of activity across GI1, GI2 and GI3 on the two sides.',
+       ['The ratio stays the same when overall wind strength changes.',
+        'A stronger puff raises activity in **all the cells together**.',
+        'Reading the **pattern** rather than any single cell keeps the direction estimate stable across gentle and strong puffs.']),
+      ('A **population code** represents a stimulus through the combined activity of many neurons. A **labeled line**, by contrast, dedicates one neuron to one value, such as one direction.',
+       ['Six broadly tuned cells can represent a **continuous range** of angles.',
+        'Losing one cell **shifts** the estimate instead of abolishing it.',
+        'Population codes are widespread, from the wind-sensitive interneurons of **crickets** to the motor cortex of **monkeys**.'])],
+ 25: [("Levi and Camhi combined behavioral recording with an **intracellular electrode**, a fine glass pipette inserted into a single neuron. The electrode records the cell's membrane potential and "
+       'can **inject current** to make it fire extra spikes.',
+       ['The electrode was placed in an identified GI axon in the abdominal nerve cord.',
+        'Current pulses then added spikes while the animal responded to a **real wind puff**.',
+        'The pipette tip is less than a **micrometer** across, fine enough to enter an axon without destroying it.']),
+      ('**Silver hook electrodes** placed under the nerve cord recorded spikes traveling forward toward the thorax. They confirmed that spikes evoked at the intracellular site were **conducted '
+       'anteriorly** to the motor regions.',
+       ['A spike that did not reach the thorax could not influence the legs.']),
+      ("Adding spikes to one cell during a natural stimulus changes **one element** of the neural pattern while the wind stays the same. Any change in turning then reflects that cell's contribution "
+       'to the **direction command**.',
+       ['The same animal could be tested with **wind alone** and with **wind plus added spikes**.', 'Each animal therefore served as **its own control**.'])],
+ 26: [('Levi and Camhi **tethered** each cockroach by the abdomen over a glass plate coated with a film of **mineral oil**. Tethering fixes the body in place while the legs remain free to move.',
+       ['The **slick surface** let the legs slide with little friction.', 'The legs could therefore perform their normal escape movements.']),
+      ('A **high-speed video camera** filmed the legs at **250 frames per second**. A tethered cockroach still produced **coordinated, direction-dependent** leg movements in response to wind.',
+       ['One video frame every **4 ms** resolves the first movements of escape.',
+        'Wind came from angles between **10° and 150°** to the right, in 20° steps.',
+        'This speed was essential, because the whole first turn lasts only a few **tens of milliseconds**.',
+        'The camera captured every leg in the **same frame**.']),
+      ('The wind puff peaked at about **1.2 m/s** about 150 ms after onset. It was delivered through a tube **40 mm** wide placed close to the animal.',
+       ['Tethering allows an electrode to stay inside one neuron while the animal **responds to wind**.',
+        'Recording and behavior can then be measured in the **same trial**.',
+        "At every tested angle the puff came from the animal's **right** side."])],
+ 27: [('The **coxa** is the first segment of an insect leg, attached to the body, and the **femur** is the long segment beyond it. Levi and Camhi measured the **coxa–femur joint angle** of the legs '
+       'one frame before escape began and again **12 ms later**.',
+       ['Different joints changed differently as the wind angle varied.',
+        'Each wind angle produced its own **pattern** of joint movements across the legs.',
+        'Twelve milliseconds spans the first **three video frames** of the movement.']),
+      ('The authors combined these joint movements into a single index, the **left-turning tendency**. A higher value means the leg pattern matches a **stronger turn to the left**.',
+       ['The index was built from tethered animals that had **not been dissected**.',
+        'Twenty such animals calibrated the relation between wind angle and leg movement.',
+        'The index used the joint movements of **all six legs**.']),
+      ('Wind from the right drives the legs into a **leftward** turn, away from the source. The size of the left-turning tendency therefore tracks **where** on the right the wind arrives.',
+       ['Its values vary smoothly with wind angle, which makes small changes **measurable**.'])],
+ 28: [('Recording inside a GI requires **dissection** to reach the nerve cord. Levi and Camhi compared the left-turning tendency of **intact tethered** animals with that of **dissected** animals '
+       'prepared for intracellular recording.',
+       ['Both groups were tested with the **same wind puffs** from the same angles.', 'Dissection opened the abdomen to expose the **nerve cord** for the electrode.']),
+      ('Both groups kept a systematic relation between **wind angle** and left-turning tendency. Wind arriving farther toward the **rear** produced a smaller left-turning tendency than more '
+       '**anterior** wind on the same side.',
+       ['Control trials in the dissected preparation followed the **intact relation**.',
+        'The directional code survived the surgery needed to reach the GIs.',
+        'The relation held for wind from the **front** through to the **rear**.']),
+      ('The **direction-to-movement** relation in the dissected animal matches that of the intact animal. Changes produced by adding spikes can therefore be read against a **normal directional '
+       'response**.',
+       ['Changes produced by added spikes can be measured against this **preserved** relation.'])],
+ 29: [('Levi and Camhi paired a wind puff with brief **current pulses** delivered through the intracellular electrode in **right GI3**. The pulses evoked **extra spikes** while the natural sensory '
+       'response continued.',
+       ['In the example animal, the pulses ran at **400 Hz**.',
+        'Across experiments, pulse rates ranged from **330 to 500 Hz**.',
+        'Each current pulse drove the axon past **threshold** and evoked one spike.']),
+      ('In the recorded example, the number of GI3 spikes before the leg movement **doubled from 5 to 10**. Across **17 animals**, the pulses added an average of about **4.7 spikes** in that window.',
+       ['The added spikes were confirmed to travel **forward** along the nerve cord.', 'Each animal received one **wind-only** trial and one **wind-plus-spikes** trial.']),
+      ('Wind from the front right, the direction that excites right GI3, normally drives a **left turn**. Adding GI3 spikes made the leg pattern **more strongly leftward**.',
+       ['Extra activity in one cell **shifted the turn** in the direction that cell normally promotes.', 'Right GI3 therefore contributes directly to the **strength** of the turn.'])],
+ 30: [('A spike can affect the first movement only if it reaches the motor circuits **early enough**. Levi and Camhi counted GI spikes up to **4 ms before** the first leg movement.',
+       ['The 4 ms allowance covers conduction to the thorax and transmission to the **leg motor neurons**.',
+        'Spikes after that point arrive **too late** to shape the first movement.',
+        'The criterion marks the last moment a spike can still influence the **first movement**.']),
+      ('Timing signals, intracellular recordings, hook electrodes and high-speed video placed neural activity and leg movement on a **common timeline**. The first GI3 spike came about **7 ms** after '
+       'the timing signal.',
+       ['The added spikes were packed into the **brief window** before movement began.', 'Spike times were measured from a **timing signal** at the start of each trial.']),
+      ('Escape begins within tens of milliseconds, so the **first few spikes** of each GI carry the decision. Later spikes can influence the running that follows but not the initial turn.',
+       ['A brief, **high-frequency burst** at wind onset carries most of the directional message.', 'The motor circuits **commit** to a turn early in that burst.'])],
+ 31: [('Levi and Camhi varied the **frequency** of spikes added to right GI3 during wind puffs. **Spike frequency**, measured in hertz, is the number of impulses per second.',
+       ['This experiment used **14 animals**, of which 10 gave usable recordings.', 'Pulse frequency sets **how many** extra spikes the cell fires in the brief window before movement.']),
+      ('Increasing the added frequency increased left-turning tendency in **stages** rather than in one abrupt jump. The intermediate group of trials **differed** from both the lowest and the '
+       'highest groups.',
+       ['The authors describe the result as a **staged transition**, not a single step.', 'Turn strength rose with GI3 activity across a **range of values**.']),
+      ('A **winner-take-all** circuit hands the output to the single most active unit. It predicts a **sudden switch** in output when the winner changes, with few intermediate values.',
+       ['The staged increase fits a circuit in which **several units contribute** to the turn.',
+        'Levi and Camhi concluded that **winner does not take all** in this system.',
+        'Abrupt switching suits choices with only **two** sensible options.'])],
+ 32: [('Wind from the right normally drives a **leftward** escape pattern. Levi and Camhi added spikes to **left GI1, GI2 or GI3**, the cells on the side away from the wind.',
+       ['This experiment used **12 animals**, four for each of the three left GIs.',
+        'These left GIs are only **weakly** driven by wind from the right.',
+        'Adding spikes to them mimics wind arriving more from the **left**.']),
+      ('Adding spikes to a left GI **reduced** the left-turning tendency gradually. For **left GI1 and GI3**, strong stimulation **reversed** the turn into a significant **right turn**.',
+       ['For **left GI2**, a significant right turn was **never** reached.',
+        'Intermediate stimulation produced **intermediate** leg patterns.',
+        'Turning fell with added spikes in **each** of the three left GIs.']),
+      ('The two sides **jointly** set turn direction. Activity on the side away from the wind pulls the turn back toward the stimulus, and enough of it can **reverse** the response.',
+       ['Opposite-side cells contribute to the turn even when the wind drives them **weakly**.',
+        'The **balance** of activity between the sides determines which way the animal turns.',
+        'The motor circuits combine left and right GI activity into a single **net** turning command.'])],
+ 33: [('A **winner-take-all** circuit is built from **mutual inhibition**: each pathway suppresses the others, so the most active one silences its rivals and **alone** drives the output. Small '
+       'changes near the balance point then flip the output abruptly.',
+       ['Winner-take-all mechanisms operate in similar escape behaviors of **some other animals**.']),
+      ("In a **summing circuit**, each input adds its weighted contribution downstream, so the output varies **smoothly** with the balance of inputs. Levi and Camhi's staged results with GI3 and "
+       'with opposite-side GIs fit this arrangement.',
+       ['Both sides contribute to **every turn**.',
+        'The authors describe the result as a **collaborative calculation** of direction by the GIs as a group.',
+        'The output of a summing circuit **tracks** its inputs continuously.']),
+      ('Summation allows the size of the turn to match the wind angle, **including intermediate angles**. A winner-take-all circuit would offer only a few fixed turns.',
+       ['A cockroach that turns by the right amount ends up pointing **directly away** from the threat.', 'Weak inhibition between pathways could still exist alongside summation.'])],
+ 34: [("A **population vector** represents each neuron's preferred wind direction as an arrow whose length is set by the cell's **spike activity**. Adding the arrows gives an **estimate of wind "
+       'direction**, and the escape command points away from that estimate.',
+       ['Population vectors also describe how **motor cortex** neurons in monkeys encode the direction of arm movements.']),
+      ('Levi and Camhi compared this account with a **steering-wheel model**. In the steering-wheel model, matching GIs on the left and right are pitted against each other, and each GI adds a '
+       'weighted push toward one side.',
+       ['Both models could explain the effects of **added GI3 spikes**.', 'Distinguishing them required a cell for which their **predictions differ**.']),
+      ('The two models make **opposite predictions** for some cells. A cell whose preferred direction lies toward the **rear** plays a different role in each.',
+       ['In the population vector, a rear-preferring cell pulls the **estimated source** backward.',
+        'In the steering wheel, the same cell simply adds to the push away from its own side.',
+        'Testing a rear-preferring cell can therefore **separate** the two models.'])],
+ 35: [("**GI2** provided the decisive test because its preferred direction, the **right rear**, differs from GI3's front-right preference. In the population-vector account, more right GI2 activity "
+       'during right-side wind shifts the estimated source **toward the rear** and predicts a **smaller** left turn.',
+       ['A source farther behind requires **less rotation** to face away from it.', 'GI3 makes a poor test, because both models predict the **same** effect of adding its spikes.']),
+      ("The steering-wheel account instead assigns right GI2 a push that **strengthens** left turning. **Removing** GI2's input should therefore produce **opposite** changes under the two models.",
+       ['The population vector predicts a **larger** left turn after GI2 removal.',
+        'The steering wheel predicts a **smaller** one.',
+        'Removing a cell is the cleanest test when its contribution has **opposite signs** in two models.']),
+      ('Adding spikes to GI2 was **not possible** because of its very rapid natural firing at wind onset. Attempts to raise its onset frequency usually **lowered** it instead.',
+       ['The authors therefore **removed** wind-driven GI2 activity and then **replaced** part of it electrically.'])],
+ 36: [('**Photoablation** kills a selected neuron with light after the cell has been filled with a **light-sensitive dye**. Levi and Camhi filled right GI2 with **6% carboxyfluorescein** and '
+       'illuminated it through a **blue filter**.',
+       ['Light from a **200 W** fiber-optic source was focused on an **8 mm** spot.',
+        'The spot covered the rear part of the nerve cord where GI2 receives its cercal input.',
+        'Carboxyfluorescein **glows green** under blue light, which also confirms that the cell was filled.']),
+      ('The light destroyed the **posterior** region of GI2, so wind no longer evoked its normal burst of spikes. The **anterior** length of the axon stayed intact and could still carry spikes to '
+       'the thorax.',
+       ['The dye absorbs blue light and releases **damaging chemicals** inside the filled cell.', 'Neighboring cells without dye are **spared**.']),
+      ("The method separates the loss of a neuron's **sensory drive** from the loss of its **output**. GI2 could no longer report the wind, yet the remaining axon still connected to the motor "
+       'circuits.',
+       ["Electrical pulses delivered to the surviving axon could therefore **restore** GI2's output.", 'The same cell could be tested **with and without** its contribution.'])],
+ 37: [("With wind arriving from **90° to the right**, photoablation of right GI2 **increased** the left-turning tendency. Losing one cell's input made the turn **larger**, not weaker.",
+       ['Each of **five animals** received three puffs before and three after ablation.',
+        'The increase was consistent across the group.',
+        'Wind from 90° right lies **between** the preferred directions of GI3 and GI2.']),
+      ('The direction of the change matched the **population-vector** prediction. Removing a contribution weighted toward the **rear** shifted the estimated source **forward**, which calls for a '
+       'larger leftward turn.',
+       ['A source estimated farther forward needs **more rotation** to point away from it.', "GI3's front-right arrow **dominated** once GI2's rear arrow was gone."]),
+      ('The **steering-wheel** account predicted the opposite change and was **not supported**. The motor system reads the GIs as a **vector**, combining their preferred directions.',
+       ['Removing a cell is informative when the competing models predict **different directions** of change.',
+        'GI activity sets the turn through its **directional weight**, not through a simple left-right contest.',
+        'Losing an **excitatory** input thus enlarged the turn.'])],
+ 38: [('After photoablation, Levi and Camhi delivered **electrical pulses** to the surviving anterior axon of GI2 while repeating the wind stimulus. A pulse train at **300 Hz** supplied spikes that '
+       'the wind could no longer evoke.',
+       ['The natural onset burst of GI2 exceeds **600 spikes per second**.',
+        'The replacement train was therefore **slower** than the natural burst.',
+        'A 300 Hz train delivers one spike every **3.3 ms**.']),
+      ('Photoablation had **enlarged** the left-turning tendency, and electrical replacement **reduced** it again. Across **eight animals**, the reduction averaged **60%** of the increase caused by '
+       'ablation.',
+       ['In the example animal, the left-turning tendency returned to its **pre-ablation level**.',
+        "Restoring GI2's output **reversed** much of the effect of removing it.",
+        'Each animal was tested before ablation, after ablation, and with **replacement** spikes.']),
+      ("Partial restoration fits an **imperfect replacement** signal. A train at half the natural rate supplied only part of GI2's normal contribution.",
+       ["Restoring the spikes reversed much of the change, so the change came from **GI2's missing activity**.",
+        "Partial rescue with a slower train shows that GI2's influence scales with its **spike rate**."])],
+ 39: [("GI2 replacement restores the cell's **output** without repairing its **input**. The electrical pulses bypassed the destroyed posterior region and drove the anterior axon directly.",
+       ['The cercal afferents that normally excite GI2 were **no longer connected** to the surviving axon.', 'The surviving anterior axon kept its normal **synapses** in the thorax.']),
+      ('The imposed train ran at a **lower frequency** than the natural burst and continued after movement began. Left-turning tendency nevertheless moved **back toward** its control value.',
+       ['Downstream circuits used the supplied spikes as if they came from the **intact cell**.',
+        'They respond to the **number and timing** of spikes arriving from GI2.',
+        'Downstream circuits do not register whether spikes began at the **dendrites** or partway along the axon.']),
+      ("A **functional rescue** reverses part of an impairment by supplying the missing signal. It shows that GI2's **spike activity** carries its contribution to the turn.",
+       ["The thoracic circuits need no information about **where** GI2's spikes came from.", 'They read **activity** in an identified axon as a fixed directional weight.'])],
+ 40: [('**Necessity** asks whether a behavior fails without a component, and **sufficiency** asks whether supplying the component can produce or change the behavior. Each calls for a different '
+       'manipulation.',
+       ['Removing a part tests necessity.', '**Adding** activity tests sufficiency.']),
+      ("**Covering the ventral cercal hairs** and **photoablating GI2** removed components and tested necessity. **Adding spikes** to GI3 or to opposite-side GIs tested whether a single cell's "
+       'activity can change turning.',
+       ['Replacing GI2 spikes after ablation combined both: a **loss** followed by **restoration** of the same signal.',
+        'Each manipulation targeted a **different level** of the circuit, from hairs to interneurons.',
+        'Rotating the cerci tested the role of hair **orientation** without removing anything.']),
+      ("**Rescue** is the strongest of these designs. If a lesion's effect came from incidental damage, supplying the missing spikes would not reverse it.",
+       ["Partial reversal ties the behavioral change to **GI2's activity**.",
+        'Identified neurons make these designs possible, because the **same cell** can be found in every animal.',
+        'Added spikes test sufficiency **within** a working circuit.'])],
+ 41: [('**McGorry and colleagues** recorded ascending **wind-sensitive interneurons**, or WSIs, in four cockroach species. The species provide all four combinations of **terrestrial escape** and '
+       '**flight**.',
+       ['*P. americana* escapes on the ground and flies.',
+        '*Blattella germanica* escapes but cannot fly, *Blaberus craniifer* flies but escapes weakly, and *Gromphadorhina portentosa* does neither.']),
+      ('All four species had ascending wind-sensitive interneurons in the **abdominal connectives**, the axon bundles linking the ganglia. Their responses depended on **wind velocity** and on '
+       'whether activity was measured in the first 100 ms or the following 150 ms.',
+       ['*G. portentosa* gave the **weakest** responses, with a maximum average of about **33 spikes** per puff.',
+        '*B. craniifer* gave the **strongest**, about **49 spikes**, ahead of *P. americana* at 47 and *B. germanica* at 41.']),
+      ('Cluster analysis split each population recording into **four units** by spike amplitude. The four units behaved **similarly** across species.',
+       ['The two **largest** units fired **phasically** and likely belong to the ventral giant pathway.',
+        'The two **smallest** fired **tonically** and likely belong to the dorsal pathway.',
+        'The units were numbered **1 to 4** from smallest to largest spike amplitude.'])],
+ 42: [('*B. craniifer* had strong **afferent** and **interneuron** responses to wind, yet wind evokes only a **weak** terrestrial escape that fails to prevent capture. *G. portentosa* keeps wind '
+       'sensitivity even though wind evokes **no** escape and it cannot fly.',
+       ['A strong sensory signal does not by itself produce a strong escape.', 'How the signal is **used downstream** sets the behavior.']),
+      ('The two comparative studies measured responses at **successive stages**: the afferents in the cercal nerve and the interneurons in the connective. Comparing the stages reveals how '
+       'information is transformed at the **first synapse**.',
+       ['Transfer across that synapse was **similar** in *P. americana* and *G. portentosa*.', 'It was **different** in *B. craniifer*, whose afferents fire in tight synchrony.']),
+      ('Flight changes what the cercal system must report. *B. craniifer* has **pink flight muscles**, rich in mitochondria and able to support sustained flight, while *B. germanica* has **white '
+       'flight muscles** that cannot.',
+       ['During flight, the cerci monitor the **self-generated wind** that the beating wings produce.',
+        'That feedback reaches the thoracic **flight pattern generator** through the dorsal interneurons.'])],
+ 43: [('*G. portentosa* lacks a wind-evoked escape and **has no wings**, yet it retains ascending wind-sensitive interneurons. A neural pathway can **persist from an ancestor** after the behavior it '
+       'once served has weakened.',
+       ['The hissing cockroach defends itself instead by **hissing**, forcing air out through its breathing pores.',
+        'Leftover traits of this kind are common in evolution, as in the reduced wings of many **flightless insects**.']),
+      ('The cercal pathway can also serve **other behaviors**. Flight maintenance appears to be a **secondary function** of the cercal system, added during the evolution of insect flight.',
+       ['Males of the praying mantis *Parasphendale agrionina* use cercal wind input in **flight** but show no wind-evoked escape on the ground.', 'Female mantises of that species **do not fly**.']),
+      ('*B. craniifer* shows the reverse pattern: **strong** neural responses with **weak** escape. Escape requires sensory input to engage the **thoracic motor circuits**, so differences downstream '
+       "of the interneurons shape each species' behavior.",
+       ["A sensory system's strength and its **behavioral use** evolve separately.", 'Comparing related species reveals which parts of a circuit change along with behavior.'])],
+ 44: [('**Booth and colleagues** studied wind-evoked escape in **juvenile** *P. americana*. A **first-instar** nymph has only **two functional wind-sensitive hairs** on each cercus, a second instar '
+       'about **39**, a third instar about **55**, and an adult about **220**.',
+       ['Juveniles already produce **organized escapes** with this small hair set.', 'Each early hair is served by an **identified** sensory neuron.']),
+      ("An **escape trajectory** is the direction of travel relative to the wind source, while a **turn angle** is measured relative to the animal's starting orientation. Booth and colleagues "
+       'analyzed escape as a choice among trajectories.',
+       ['Wind came from a **6 mm** tube held 10 mm above the arena floor.',
+        'Puffs peaked at about **0.1 m/s**, and nymphs were tested in groups of five.',
+        'Turn angle and trajectory differ whenever the animal starts at an **angle** to the wind.']),
+      ('Control juveniles used **several preferred trajectories** rather than one fixed direction opposite the wind. Second instars clustered around **95°, 122°, 149°, 175° and 202°** from the wind '
+       'source.',
+       ['Third instars used the same trajectories from **122° to 202°**.', '**Adult** cockroaches use the same set of preferred trajectories.'])],
+ 45: [('The position of the wind source changes **which preferred trajectory** a juvenile chooses. Booth and colleagues analyzed responses to **anterior** and **posterior** wind separately.',
+       ['Combining all wind angles would hide differences between the two.', "**Anterior** wind arrives from in front of the body's midpoint and **posterior** wind from behind it."]),
+      ('Wind from the **front** and wind from the **rear** produced different distributions of trajectories even in untreated animals. A trajectory common for one range of wind angles can be rare '
+       'for another.',
+       ['Rear wind often drew trajectories near **175°**, almost directly away from the source.',
+        'Wind direction shifts the **odds** among trajectories rather than fixing one path.',
+        'Untreated nymphs supply the **baseline** for these distributions.']),
+      ('The trajectories sit at **fixed angles** from the threat, roughly 27° apart. The wind angle determines how likely each of them is to be used.',
+       ['Every preferred trajectory leads **away** from the stimulus.',
+        "The animal's choice among them varies from one escape to the next.",
+        'Evenly spaced trajectories give a predator **no favored** direction to anticipate.'])],
+ 46: [('A predator that learns where prey will run can **intercept** it. Cockroaches keep each escape **unpredictable** by choosing among a set of preferred trajectories at fixed angles from the '
+       'threat.',
+       ['The same research group first described this strategy in **adult** cockroaches.',
+        'The same strategy appears in juveniles.',
+        'A single fixed escape direction would allow a predator to **learn** where to strike.']),
+      ('Each preferred trajectory leads **away from the threat**, so escape stays effective. The **choice** among them varies from one attempt to the next, so a predator cannot anticipate the exact '
+       'path.',
+       ['Unpredictable escape paths are found in many prey animals, from fish to insects.', 'Biologists call such variable escape **protean** behavior.']),
+      ('The probability of choosing each trajectory depends on **perceived wind direction**. Any change in how the circuit encodes direction therefore shows up as a change in **which trajectories** '
+       'are chosen.',
+       ['Trajectory choice provides a sensitive **readout** of the sensory circuit.', 'A change in perceived direction should alter the **odds** of each trajectory without removing any of them.'])],
+ 47: [('**Engrailed**, or En, is a **transcription factor**, a protein that controls which genes a cell expresses. In the cercal sensory system, En is expressed only in sensory neurons born on the '
+       '**medial** side of each cercal segment.',
+       ['Neurons born on the **lateral** side lack En.',
+        "En expression therefore marks a neuron's **position of origin**.",
+        'The sensory neurons of each cercal segment arise in **medial** and **lateral** groups.']),
+      ('Booth and colleagues used **immunostaining**, an antibody-based method for detecting a protein, to locate En in identified sensory neurons. The neuron called **6m** belongs to the '
+       'En-positive medial group.',
+       ['Medial neurons of cercal segments **6 and 7** carry En in the second instar.']),
+      ("Position on the cercus correlates with a sensory neuron's **directional tuning**, because hairs at different positions swing along different axes. A molecule that marks position can "
+       'therefore help match each neuron to the **right targets**.',
+       ['En is best known for its role in **segment patterning** of the developing fly.', 'In the cercal system, the same gene helps define **neuron identity**.'])],
+ 48: [('Earlier work by the same group used **RNA interference** to remove En from sensory neurons. The **axon branches** and **synaptic outputs** of an identified En-positive neuron changed until '
+       'it resembled a nearby **En-negative** neuron.',
+       ['The En-negative neighbor itself was **unaffected**.',
+        'En therefore controls both **axon projection** and **synaptic choice**.',
+        'The changed neuron took on the **branching pattern** of its lateral neighbor in the terminal ganglion.']),
+      ("A transcription factor can do this by controlling genes that **steer a growing axon** and select its **synaptic partners**. En thereby links a neuron's position on the cercus, and so its "
+       '**directional tuning**, to the giants that receive its signal.',
+       ['En acts as a **positional determinant** of sensory neuron identity.']),
+      ('**Miswiring** changes what the giants report. If a medial neuron connects like a lateral one, its wind information reaches the **wrong interneurons**.',
+       ['The pattern of activity across the giants then no longer matches the **true wind direction**.',
+        'Booth and colleagues asked whether this miswiring changes **escape behavior**.',
+        'Booth and colleagues tested this in **juveniles**, whose identified neurons are easy to follow.'])],
+ 49: [("**RNA interference**, or RNAi, reduces a gene's expression using **double-stranded RNA** that matches the gene's sequence. The cell destroys the matching messenger RNA, so less protein is "
+       'made.',
+       ['Booth and colleagues injected double-stranded RNA against En into **newly hatched first-instar** nymphs.',
+        "The double-stranded RNA spreads through the nymph's **tissues** after injection."]),
+      ('In treated second instars, the medial neurons of segments **6 and 7** no longer expressed En. The reduced staining **persisted into the third instar**, some **30 days** after treatment.',
+       ['Staining in treated animals was compared with that in **controls**.',
+        'At least three animals were stained for each treatment.',
+        'En staining was compared in the same **identified neurons** across animals.']),
+      ('The loss of staining confirms that the treatment removed **En protein** from the targeted sensory neurons. Behavioral tests on the same developmental stages then linked that loss to **escape '
+       'choices**.',
+       ['A single injection was enough to keep En low across **two molts**.',
+        'Effects on behavior could therefore be tested in both the **second and third instars**.',
+        'Behavior could then be compared between animals with and without **En** in these neurons.'])],
+ 50: [('A **sham control** repeats a procedure while leaving out its active ingredient. Booth and colleagues injected sham animals with **carrier buffer** alone, a solution of Tris and salt at pH '
+       '7.8.',
+       ['Another control group received **no injection** at all.', "Tris is a standard **buffer** that keeps a solution's pH stable."]),
+      ('Sham-injected and uninjected animals did **not differ** in their escape behavior. The two groups were therefore **pooled** as a single control group for all later comparisons.',
+       ['Injection and handling alone left escape **unchanged**.',
+        'The behavioral changes after RNAi came from the **loss of En**.',
+        'Uninjected animals showed the **natural** distribution of escape trajectories.',
+        'Pooling the two control groups increased the number of animals for **comparison**.']),
+      ('Controls of this kind separate the effect of the **molecule** from the effect of the **procedure**. Injecting a tiny first-instar nymph is a significant intervention, so the sham group is '
+       'essential.',
+       ['Treated and control nymphs were tested with the **same wind stimuli** from the same tube.', 'A sham group must match the treated group in **every step** except the active molecule.'])],
+ 51: [("**Knock-down** reduces a gene's expression rather than deleting the gene. En knock-down changed juvenile escape most strongly when wind came from the **rear**, the direction served by the "
+       'En-positive medial neurons.',
+       ['Treated animals made **fewer** escapes along trajectories between **165° and 195°**.',
+        'They made **more** escapes in the 75° to 165° sectors.',
+        'The **165° to 195°** sector points almost directly away from rear wind.']),
+      ('Treated animals also turned **toward** the stimulus far more often. For wind from the rear sector between **150° and 180°**, toward turns occurred in more than **52%** of trials, compared '
+       'with only **9%** in controls.',
+       ['A turn toward a rear stimulus brings the animal **closer** to the threat.']),
+      ('Responses to **anterior** wind were comparatively **preserved**. The effect was **directional**, not a general loss of wind-evoked movement or of the ability to run.',
+       ['The change was in the **selection** of trajectories, not in the size of turns.',
+        'Responses to front wind serve as an **internal control** within the same animals.',
+        'Treated nymphs used the **same** preferred trajectories as controls.'])],
+ 52: [('The trajectories chosen after En knock-down were those normally used for **anterior wind**. Booth and colleagues conclude that knock-down **perturbs the perception** of posterior wind.',
+       ['The animal responds appropriately to the **direction its giants signal**.', 'Its giants report rear wind as coming from **farther forward**.']),
+      ('A **motor defect** would disturb trajectory choice for all wind directions. A **sensory misreport** predicts errors confined to the directions served by the miswired neurons, which matches '
+       'the selective effect on **posterior wind**.',
+       ['The medial En-positive neurons normally carry information about wind from **behind**.', 'A selective error is the signature of a **sensory** change rather than a motor one.']),
+      ('Booth and colleagues **simulated** the second-instar giant receptive fields using the known tuning and connections of the sensory neurons. Direct recording of these fields is not possible in '
+       'such small animals.',
+       ['The simulation used the tuning of **first-instar** medial sensory neurons.',
+        'This was the first demonstration that knocking out a transcription factor controlling **synaptic connectivity** can change the perception of a directional stimulus.'])],
+ 53: [('En knock-down changed escape choices in the **third instar** as well as the second. The behavioral change therefore **outlasted a molt**.',
+       ['The third instar is reached after **another molt**, about a month after injection.']),
+      ('For **posterior wind**, the third-instar distribution of trajectories became **wider** than in controls. Treated animals used **fewer** trajectories in the 165° to 195° sector and **more** '
+       'in the 105° to 165° sectors.',
+       ['Third-instar responses to anterior and posterior wind remained **distinct**.',
+        'The posterior-wind distribution kept its **shift** toward anterior-wind choices.',
+        'The wider distribution means treated nymphs scattered their escapes over **more directions**.']),
+      ('A developmental regulator expressed early has **lasting effects** on circuit function. Connections formed under En guidance persist as the animal grows and adds new hairs.',
+       ['Wiring set up in the first instar continues to shape **perception** a month later.',
+        'New sensory neurons added at each molt must also find their **correct partners**.',
+        'Early wiring errors shape behavior **long afterward**.'])],
+ 54: [('**Jankowska and colleagues** removed the **right cercus** of adult male *P. americana* and followed the remaining sensory pathway for up to **three weeks**. **Compensatory plasticity** is a '
+       'change in surviving neural circuits after input has been lost.',
+       ['It differs from **regeneration**, in which damaged axons regrow.', 'Cercal nerve axons **degenerate rapidly** after the cercus is removed.']),
+      ('Extracellular electrodes recorded the **left cercal nerve**, before the first synapse, and the **connective nerve**, which carries giant-interneuron axons forward from the terminal ganglion. '
+       'Air puffs were aimed at the left cercus from **either side**.',
+       ['In uninjured animals, connective activity was about **53% lower** than cercal-nerve activity.', 'The giants condense the afferent signal into a **smaller output**.']),
+      ('Removing the right cercus **abolished** activity in the right cercal nerve. Immediately after injury, the responses of the left cercal nerve and the connective were **unchanged**.',
+       ['Uninjured animals provided **baseline** values.',
+        'Injured, untreated animals showed how the pathway **changed with time** on its own.',
+        'Recordings were made at **24 hours** and at one, two and three weeks after injury.'])],
+ 55: [("In injured, untreated animals, the left cercal nerve's response to puffs from the **left** stayed **constant** over three weeks. Its response to puffs from the **right** rose steadily.",
+       ['By the third week, the right-side response was about **95% higher** than before injury.', 'The surviving cercus became **more sensitive** to wind from the side of the lost cercus.']),
+      ('The **connective** changed differently. Its response to left-side puffs rose by about **93%** at two weeks, while its response to right-side puffs stayed at the **pre-injury level**. The '
+       'connective carries the output of the **giant interneurons** toward the thorax.',
+       ['Peripheral and central stages of the pathway therefore **adapt separately**.']),
+      ('The ratio of right-side to left-side response in the left cercal nerve rose from **0.36** before injury to about **0.5** one week later. It then **stayed constant** through the third week.',
+       ['A higher ratio means **better detection** of right-side wind by the remaining cercus.',
+        'Crickets that lose an ear also **recover** the ability to localize sound over time.',
+        'A rise in the first week followed by a plateau shows that compensation without treatment is **partial**.'])],
+ 56: [('Each giant interneuron receives input from **both cerci**, so losing one cercus leaves part of its input **silent**. Jankowska and colleagues propose that the deprived interneurons release '
+       '**retrograde messengers**, signals sent from a postsynaptic cell back to its inputs.',
+       ['Such messengers can regulate **transmitter release**.', 'Through growth factors, they can also alter the **survival, gene expression and properties** of sensory neurons.']),
+      ('When several axons compete for **trophic factors** supplied by a target cell, **inactive** endings lose out and **active** ones are strengthened. Removing right-cercus input could tip that '
+       'competition toward **left-cercus synapses**.',
+       ['Retrograde messengers can act specifically on **active** presynaptic neurons.', "Changes in the sensory neurons' own **excitability** could add to the effect."]),
+      ('Left-cercal-nerve responses to right-side wind grew, but **connective** responses to the same stimulus did not. The authors take this as evidence that the sensitized sensory neurons made '
+       '**no new connections** onto the giants.',
+       ["The change therefore lies in the sensory neurons' **intrinsic properties**, a form of non-synaptic plasticity."])],
+ 57: [('Jankowska and colleagues exposed injured animals to an **electromagnetic field** of **50 Hz and 7 mT** for 1 hour each day. Another group received **TGF-β**, a growth factor that promotes '
+       'neural plasticity, as a **positive control**.',
+       ['TGF-β was applied once to the **thorax**, the day after injury.',
+        'These field values lie in the range used in **magnetotherapy**.',
+        'Exposure ran from 9 to 10 each morning, beginning the **day after** injury.']),
+      ('Field exposure increased **left-cercal-nerve** responses to puffs from **both sides**. The right-to-left response ratio rose to **0.87** by the third week, compared with about 0.5 in '
+       'untreated animals.',
+       ['Connective responses to right-side puffs were about **152%** higher than in untreated animals at three weeks.',
+        '**TGF-β** raised the ratio to **0.90** and increased connective activity to a similar degree.']),
+      ('The authors propose that the field acts through **calcium**. Exposure can raise calcium entry through **membrane channels** or release calcium from **internal stores**, changing signaling '
+       'inside sensory neurons.',
+       ['Electromagnetic fields can also stimulate cells to secrete **TGF-β**.', 'Larger connective responses may reflect **new synapses** between left-cercus neurons and deprived giants.'])],
+ 58: [('Jankowska and colleagues tracked **spontaneous movement** of cockroaches in a **50 cm** arena for 10 minutes. The tracking software measured distance traveled, time spent motionless, and '
+       'time near the arena wall.',
+       ['Five animals were recorded together in each session.', 'The software **idTracker** followed each animal through the video.']),
+      ('**24 hours** after losing a cercus, untreated cockroaches traveled **almost twice** as far as before and spent less time motionless. By **three weeks**, their distance and immobility had '
+       'returned to **pre-injury** levels.',
+       ['The authors link the early burst of activity to **octopamine**, the insect stress hormone.',
+        'Octopamine evokes and increases **walking** in cockroaches.',
+        'Losing a cercus therefore produces a **temporary** rise in activity.']),
+      ('Field-exposed animals at three weeks traveled **farther** than untreated injured animals and spent **less time motionless** than either control group. At three weeks, time near the arena '
+       'wall was similar in all groups.',
+       ['The same field had increased cockroach **motor activity** in earlier experiments.', 'Octopamine may also take part in this **field-induced** activity.'])],
+ 59: [('Each cercus responds more strongly to wind from its **own side**, so comparing activity between the two reveals whether a puff comes from the **left or the right**. Giant interneurons on '
+       'each side receive input from **both cerci**.',
+       ['A strong response in the left cercus and a weak one in the right signal wind from the **left**.']),
+      ('Losing one cercus removes half of that **comparison**. Wind from either side now reaches only one sensory organ, and its response cannot by itself distinguish a **weak puff** from its own '
+       'side from a **strong puff** from the other.',
+       ["The rising right-to-left ratio after injury shows the surviving cercus taking over part of the **missing side's** role.",
+        'The ratio of right-side to left-side response measures how well the remaining cercus covers the **missing side**.']),
+      ('Rotating the cerci shifted perceived direction, and spikes added to opposite-side giants could **reverse** turns. Both results show that direction is computed from the **balance of bilateral '
+       'input**.',
+       ['Accurate escape after injury requires the surviving input to **rebuild that balance**.',
+        "Jankowska and colleagues describe this as the **takeover** of one cercus's function by the other."])]}
