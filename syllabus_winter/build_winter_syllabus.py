@@ -84,7 +84,7 @@ set_runs(P[2], ['Winter Session 2026–27 (Wed Dec 16, 2026 to Sun Jan 31, 2027)
 for s in d.sections:
     for p in s.footer.paragraphs:
         for r in p.runs:
-            r.text = r.text.replace('Fall 2026', 'Winter 2026–27')
+            if 'Fall 2026' in r.text: r.text = r.text.replace('Fall 2026', 'Winter 2026–27')
 sub(P[13], 'By the end of the semester', 'Winter is a compressed six-week session that covers the full course, usually two lectures per day. By the end of the session')
 
 # Field experience
@@ -100,10 +100,10 @@ set_runs(P[32], ['The four trip days take place during the Spring semester and d
 
 # semester -> session (Winter wording)
 for i in [56, 66, 88]:
-    for r in P[i].runs:
+    for r in [x for x in P[i].runs if 'semester' in x.text]:
         r.text = r.text.replace('for this semester', 'for this session').replace('end of the semester', 'end of the session').replace('throughout the semester', 'throughout the session')
 sub(P[68], 'at the beginning of the semester (and/or before Exam I)', 'on the first day of class (and before Exam 1)')
-for r in P[89].runs: r.text = r.text.replace('This semester’s lectures', 'This session’s lectures')
+for r in [x for x in P[89].runs if 'semester' in x.text]: r.text = r.text.replace('This semester’s lectures', 'This session’s lectures')
 sub(P[59], 'Exams are given on Mondays at 12:00 PM in NEU 100A or NEU 100B', 'Exams are given at 12:00 PM on Tue Dec 29, Thu Jan 7, Tue Jan 19, and Thu Jan 28 in NEU 100A or NEU 100B')
 set_runs(P[70], ['New lecture content is introduced on the first three exam days. ', 'One lecture meets from 9:00 to 11:00 AM on those days, and the exam starts at 12:00 PM after the break. Attendance is required, and the material will be covered on the next exam. No lecture meets on the Exam 4 day.'])
 set_runs(P[83], ['Animal Conservation Essay (15%). ', 'Winter students cannot attend the Field Experience during the session, so this essay replaces the Captivity and Conservation Reflection. Write a 5-page essay on one animal species and its conservation. Describe the animal\u2019s behavior and the sensory and neural capacities that support it, the threats the species faces, and the conservation efforts in place, and evaluate the scientific evidence behind these claims. The essay is due Sun Jan 24. It is the best opportunity in the course to show you understand the biology, and it is also the one most students skip. Do not skip it.'])
@@ -113,12 +113,14 @@ set_runs(P[113], ['All dates are final unless announced in class and posted on t
 
 for p in d.paragraphs:
     for r in p.runs:
-        r.text = r.text.replace('throughout the semester', 'throughout the session').replace('this semester', 'this session').replace('the semester', 'the session')
+        t = r.text.replace('throughout the semester', 'throughout the session').replace('this semester', 'this session').replace('the semester', 'the session')
+        if t != r.text: r.text = t
 
 for i, p in enumerate(d.paragraphs):
     if i in (30, 83): continue
     for r in p.runs:
-        r.text = r.text.replace('Captivity and Conservation Reflection', 'Animal Conservation Essay')
+        t = r.text.replace('Captivity and Conservation Reflection', 'Animal Conservation Essay')
+        if t != r.text: r.text = t
 
 # ---------------- tables ----------------
 T = d.tables
@@ -127,6 +129,14 @@ set_cell(T[0].rows[1].cells[0], 'Lecture (one section)'); set_cell(T[0].rows[1].
 T[0].rows[2]._tr.getparent().remove(T[0].rows[2]._tr)  # Section 2 removed
 set_cell(T[0].rows[2].cells[1], 'Mon / Wed / Fri on lab dates (see Lab Schedule). Each student attends one lab section per lab; section times are posted on the course site.')
 set_cell(T[0].rows[2].cells[2], 'NEU LAB5A or NEU LAB5B')
+_ref = T[0].rows[1].cells[2].paragraphs[0].runs[0]._r.find(qn('w:rPr'))
+for _r in T[0].rows[2].cells[2].paragraphs[0].runs:
+    if _r._r.find(qn('w:rPr')) is not None: _r._r.remove(_r._r.find(qn('w:rPr')))
+    _r._r.insert(0, copy.deepcopy(_ref))
+_pp = T[0].rows[1].cells[2].paragraphs[0]._p.find(qn('w:pPr'))
+_tp = T[0].rows[2].cells[2].paragraphs[0]._p
+if _tp.find(qn('w:pPr')) is not None: _tp.remove(_tp.find(qn('w:pPr')))
+if _pp is not None: _tp.insert(0, copy.deepcopy(_pp))
 set_cell(T[0].rows[3].cells[1], 'Tue Dec 29, Thu Jan 7, Tue Jan 19, Thu Jan 28, at 12:00 PM')
 # 1: TAs
 set_cell(T[1].rows[1].cells[0], 'Lab TA'); set_cell(T[1].rows[1].cells[3], 'Tue 2:30–4:30 PM, Thu 2:30–4:30 PM, HNB107')
@@ -218,5 +228,7 @@ for r in T[8].rows[1:]:
 full = '\n'.join(p.text for p in d.paragraphs) + '\n'.join(c.text for t in d.tables for row in t.rows for c in row.cells)
 for bad in ['Fall Recess', 'Fall 2026', 'Mondays at 12', 'Nov 21', 'October 8']:
     if bad in full: print('WARNING leftover:', bad)
+import re as _re
+assert _re.search(r'<wp:inline', d.paragraphs[0]._p.xml), 'banner image lost'
 d.save(OUT)
 print('saved', OUT, 'calendar rows', len(cal.rows) - 1)
