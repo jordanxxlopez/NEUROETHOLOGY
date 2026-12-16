@@ -71,15 +71,16 @@ LABS = [(D(12,18),D(12,22)), (D(12,21),D(12,27)), (D(12,23),D(12,30)), (D(12,30)
 MAKEUP = (D(1,27), D(1,31))
 for meet, due in LABS + [MAKEUP]: assert meet.weekday() in (0, 2, 4), meet   # labs Mon/Wed/Fri
 COMPS = [D(1,3), D(1,11), D(1,23)]
+ESSAY = D(1,24)
 MILE = [D(1,9), D(1,21), D(1,31)]
 HOLIDAYS = {D(12,24):'Christmas Eve', D(12,25):'Christmas Day', D(12,31):"New Year's Eve", D(1,1):"New Year's Day",
             D(1,17):'Eve of Martin Luther King Jr. Day', D(1,18):'Martin Luther King Jr. Day'}
-every_date = list(LECT) + [e[0] for e in EXAMS] + [x for l in LABS + [MAKEUP] for x in l] + COMPS + MILE
+every_date = list(LECT) + [e[0] for e in EXAMS] + [x for l in LABS + [MAKEUP] for x in l] + COMPS + MILE + [ESSAY]
 assert not set(every_date) & set(HOLIDAYS), set(every_date) & set(HOLIDAYS)
 
 # ---------------- front matter ----------------
 set_runs(P[2], ['Winter Session 2026–27 (Wed Dec 16, 2026 to Sun Jan 31, 2027)'])
-sub(P[8], 'Tuesdays and Thursdays 5 – 7 pm', 'Fridays 10:00 AM – 12:00 PM')
+# office hours unchanged (Tue/Thu 5-7 pm no longer conflicts with lecture)
 for s in d.sections:
     for p in s.footer.paragraphs:
         for r in p.runs:
@@ -93,9 +94,9 @@ for i, label in zip([16, 19, 22, 25], ['Day 1: ', 'Day 2: ', 'Day 3: ', 'Day 4: 
     P[i].runs[0].text = label
 if P[22].runs[0].text == 'Day 3: ' and 'Aquarium' not in P[22].text:
     raise SystemExit('day 3 text lost')
-sub(P[30], 'It will be evaluated through the Captivity and Conservation Reflection.', 'It will be evaluated through the Captivity and Conservation Reflection, which Winter students write after attending the trip.')
-set_runs(P[31], ['Absences. ', 'If you plan to join the Spring trip, tell me by the end of the Winter session so you can be included in planning. The trip is costly and is planned in advance, so do not wait.'])
-set_runs(P[32], ['The four trip days take place during the Spring semester and do not appear in the Winter Course Calendar. We will meet as a group during the trip for informal discussions, animal observations, and group activities, with time to explore and enjoy the visits. No assignments are due during the trip.'])
+sub(P[30], 'It will be evaluated through the Captivity and Conservation Reflection.', 'It is evaluated through the Captivity and Conservation Reflection, written by students who attend the trip. Winter students instead write the Animal Conservation Essay during the session (see Laboratory Component).')
+set_runs(P[31], ['Joining the trip. ', 'If you plan to join the Spring trip, tell me by the end of the Winter session so you can be included in planning. The trip is costly and is planned in advance, so do not wait.'])
+set_runs(P[32], ['The four trip days take place during the Spring semester and do not appear in the Winter Course Calendar. Your Winter grade does not depend on the trip. We will meet as a group during the trip for informal discussions, animal observations, and group activities, with time to explore and enjoy the visits. No assignments are due during the trip.'])
 
 # semester -> session (Winter wording)
 for i in [56, 66, 88]:
@@ -103,30 +104,37 @@ for i in [56, 66, 88]:
         r.text = r.text.replace('for this semester', 'for this session').replace('end of the semester', 'end of the session').replace('throughout the semester', 'throughout the session')
 sub(P[68], 'at the beginning of the semester (and/or before Exam I)', 'on the first day of class (and before Exam 1)')
 for r in P[89].runs: r.text = r.text.replace('This semester’s lectures', 'This session’s lectures')
-sub(P[59], 'Exams are given on Mondays at 12:00 PM in NEU 100A or NEU 100B', 'Exams are given at 2:00 PM on Tue Dec 29, Thu Jan 7, Tue Jan 19, and Thu Jan 28 in NEU 100A or NEU 100B')
-set_runs(P[70], ['New lecture content is introduced on the first three exam days. ', 'One lecture meets in the regular class time on those days. Attendance is required, and the material will be covered on the next exam. No lecture meets on the Exam 4 day.'])
-sub(P[83], 'during the Fall Recess Field Experience', 'during the Field Experience')
-sub(P[83], 'The essay is due Sat Nov 21.', 'Winter students take the Field Experience with the Spring 2027 class, and the essay is due two weeks after the trip ends.')
+sub(P[59], 'Exams are given on Mondays at 12:00 PM in NEU 100A or NEU 100B', 'Exams are given at 12:00 PM on Tue Dec 29, Thu Jan 7, Tue Jan 19, and Thu Jan 28 in NEU 100A or NEU 100B')
+set_runs(P[70], ['New lecture content is introduced on the first three exam days. ', 'One lecture meets from 9:00 to 11:00 AM on those days, and the exam starts at 12:00 PM after the break. Attendance is required, and the material will be covered on the next exam. No lecture meets on the Exam 4 day.'])
+set_runs(P[83], ['Animal Conservation Essay (15%). ', 'Winter students cannot attend the Field Experience during the session, so this essay replaces the Captivity and Conservation Reflection. Write a 5-page essay on one animal species and its conservation. Describe the animal\u2019s behavior and the sensory and neural capacities that support it, the threats the species faces, and the conservation efforts in place, and evaluate the scientific evidence behind these claims. The essay is due Sun Jan 24. It is the best opportunity in the course to show you understand the biology, and it is also the one most students skip. Do not skip it.'])
+
 set_runs(P[88], ['Lectures are recorded. Recordings are released ', 'two days before the exam that covers them', '. Because Winter exams are about a week apart, earlier release is not possible. You are responsible for attending lecture, taking thorough notes, and studying throughout the session. ', 'Do not wait for recordings to begin preparing for an exam.'])
-set_runs(P[113], ['All dates are final unless announced in class and posted on the course site. Lectures meet Monday through Thursday, 1 hour and 50 minutes per lecture, with two lectures on most days (Section 1: 9:00–10:50 AM and 11:10 AM–1:00 PM; Section 2: 5:30–7:20 PM and 7:40–9:30 PM). Labs meet Monday, Wednesday, and Friday on the dates listed in the Lab Schedule above. There are no classes, labs, exams, or due dates on a holiday or the day before one: Thu Dec 24, Fri Dec 25, Thu Dec 31, Fri Jan 1, Sun Jan 17, and Mon Jan 18 (Martin Luther King Jr. Day). Exams are at 2:00 PM in NEU 100A or NEU 100B.'])
+set_runs(P[113], ['All dates are final unless announced in class and posted on the course site. There is one lecture section. Class meets Monday through Thursday from 9:00 AM to 2:00 PM in NEU 500: one 2-hour lecture from 9:00 to 11:00 AM, a 1-hour break, and a second 2-hour lecture from 12:00 to 2:00 PM. On exam days, one lecture meets from 9:00 to 11:00 AM and the exam starts at 12:00 PM. Labs meet Monday, Wednesday, and Friday on the dates listed in the Lab Schedule above, and each student attends one lab section per lab. There are no classes, labs, exams, or due dates on a holiday or the day before one: Thu Dec 24, Fri Dec 25, Thu Dec 31, Fri Jan 1, Sun Jan 17, and Mon Jan 18 (Martin Luther King Jr. Day). Exams are at 12:00 PM in NEU 100A or NEU 100B.'])
 
 for p in d.paragraphs:
     for r in p.runs:
         r.text = r.text.replace('throughout the semester', 'throughout the session').replace('this semester', 'this session').replace('the semester', 'the session')
 
+for i, p in enumerate(d.paragraphs):
+    if i in (30, 83): continue
+    for r in p.runs:
+        r.text = r.text.replace('Captivity and Conservation Reflection', 'Animal Conservation Essay')
+
 # ---------------- tables ----------------
 T = d.tables
 # 0: times & locations
-set_cell(T[0].rows[1].cells[1], 'Mon – Thu, 9:00 to 10:50 AM; on two-lecture days the second lecture runs 11:10 AM to 1:00 PM')
-set_cell(T[0].rows[2].cells[1], 'Mon – Thu, 5:30 to 7:20 PM; on two-lecture days the second lecture runs 7:40 to 9:30 PM')
-set_cell(T[0].rows[3].cells[1], 'Mon / Wed / Fri on lab dates (Lab Schedule)\nSection A: 1:30 – 3:30 PM, NEU LAB5A\nSection B: 1:30 – 3:30 PM, NEU LAB5B\nSection C: 3:30 – 5:30 PM, NEU LAB5A\nSection D: 3:30 – 5:30 PM, NEU LAB5B')
-set_cell(T[0].rows[3].cells[2], 'NEU LAB5A and NEU LAB5B')
-set_cell(T[0].rows[4].cells[1], 'Tue Dec 29, Thu Jan 7, Tue Jan 19, Thu Jan 28, at 2:00 PM')
+set_cell(T[0].rows[1].cells[0], 'Lecture (one section)'); set_cell(T[0].rows[1].cells[1], 'Mon – Thu, 9:00 AM to 2:00 PM: lecture 9:00 to 11:00 AM, 1-hour break, lecture 12:00 to 2:00 PM')
+T[0].rows[2]._tr.getparent().remove(T[0].rows[2]._tr)  # Section 2 removed
+set_cell(T[0].rows[2].cells[1], 'Mon / Wed / Fri on lab dates (see Lab Schedule). Each student attends one lab section per lab; section times are posted on the course site.')
+set_cell(T[0].rows[2].cells[2], 'NEU LAB5A or NEU LAB5B')
+set_cell(T[0].rows[3].cells[1], 'Tue Dec 29, Thu Jan 7, Tue Jan 19, Thu Jan 28, at 12:00 PM')
 # 1: TAs
-set_cell(T[1].rows[1].cells[0], 'Lab TA (Sections A, C)')
-set_cell(T[1].rows[2].cells[0], 'Lab TA (Sections B, D)')
-set_cell(T[1].rows[2].cells[3], 'Tue 3:00–5:00 PM, Thu 10:00 AM–12:00 PM, HNB107')
-set_cell(T[1].rows[3].cells[3], 'Exam days, NEU 100A, 2:00 PM\nExam days, NEU 100B, 2:00 PM')
+set_cell(T[1].rows[1].cells[0], 'Lab TA'); set_cell(T[1].rows[1].cells[3], 'Tue 2:30–4:30 PM, Thu 2:30–4:30 PM, HNB107')
+set_cell(T[1].rows[2].cells[0], 'Lab TA')
+set_cell(T[1].rows[2].cells[3], 'Tue 4:30–6:30 PM, Thu 4:30–6:30 PM, HNB107')
+set_cell(T[1].rows[3].cells[3], 'Exam days, NEU 100A, 12:00 PM\nExam days, NEU 100B, 12:00 PM')
+for row in T[3].rows:
+    if 'Captivity' in row.cells[0].text: set_cell(row.cells[0], 'Animal Conservation Essay (5 pages)')
 # 5: milestones
 for row, day in zip(T[5].rows[1:], MILE):
     set_cell(row.cells[1], f'{fmt(day)}, 11:59 PM')
@@ -144,7 +152,7 @@ for k, day in enumerate(COMPS, start=1):
     row = T[6].rows[11 + k]; assert row.cells[0].text.strip() == f'Computational Assignment {k}', row.cells[0].text
     comp_topics[k] = row.cells[2].text.strip(); set_cell(row.cells[1], fmt(day))
 row = T[6].rows[15]
-set_cell(row.cells[1], 'After the Spring 2027 trip'); set_cell(row.cells[3], 'Due two weeks after the trip, 11:59 PM')
+set_cell(row.cells[0], 'Conservation Essay'); set_cell(row.cells[1], fmt(ESSAY)); set_cell(row.cells[2], 'Animal Conservation Essay (5 pages)'); set_cell(row.cells[3], 'Due 11:59 PM')
 
 # 7: course calendar (rebuilt)
 cal = T[7]
@@ -165,10 +173,10 @@ set_cell(cal.rows[0].cells[0], 'Date (2026–27)')
 events = []  # (date, order, kind, session, topic, note)
 for n, day in lect_date.items():
     note = first_note if n == 1 else ''
-    if n == 13 or n == 22 or n == 31: note = 'Exam day: one lecture'
+    if n == 13 or n == 22 or n == 31: note = 'Exam day: one lecture, 9:00–11:00 AM'
     events.append((day, 0, 'lec', f'Lecture {n}', topics[n], note))
 for day, k, rng in EXAMS:
-    events.append((day, 2, 'exam', f'Exam {k}', f'Covers Lectures {rng}', '2:00 PM, NEU 100A or NEU 100B'))
+    events.append((day, 2, 'exam', f'Exam {k}', f'Covers Lectures {rng}', '12:00 PM, NEU 100A or NEU 100B'))
 for i, (meet, due) in enumerate(LABS, start=1):
     t = lab_topics[i][0].lower() + lab_topics[i][1:]
     events.append((meet, 1, 'lab', f'Lab {i}', f'Lab {i} meets: {t}', lab1_note if i == 1 else ''))
@@ -180,6 +188,7 @@ for k, day in enumerate(COMPS, start=1):
     events.append((day, 4, 'due', f'Comp. {k}', f'Computational Assignment {k}: {t}', 'Due 11:59 PM'))
 for day, what in zip(MILE, ['Lecture project proposal due', 'Lecture project progress check due', 'Lecture project final submission due']):
     events.append((day, 5, 'due', 'Project', what, 'Due 11:59 PM'))
+events.append((ESSAY, 5, 'due', 'Essay', 'Animal Conservation Essay (5 pages) due', 'Due 11:59 PM'))
 for day, name in HOLIDAYS.items():
     events.append((day, 0, 'off', 'No class', f'No class, labs, or due dates ({name})', ''))
 events.sort(key=lambda e: (e[0], e[1], int(re.sub(r'\D', '', e[3]) or 0)))
