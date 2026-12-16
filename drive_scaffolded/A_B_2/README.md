@@ -15,3 +15,13 @@ Content-first rewrite. Every sentence teaches the biology (the behavior, the ani
 
 ### Version 3 update: full-length paragraphs
 Each paragraph is back to the 5-7 line rule (average about 72 words, roughly 6 lines at 14-15 pt) so the text box is full, using added teaching content (mechanisms, biology of the animal, related classic findings), not filler. `content_l2_v3full.py` holds the additions; `content_l2_v3final.py` is the final text after trimming any slide that would drop below 14 pt. Build with `HFRAC=0.975 ... CONTENT=content_l2_v3final SUFFIX=_V3`.
+
+## Version 4 (`Neuroethology_Lecture2_Scaffolded_V4_Version_A/B.pptx`)
+
+Same structure as Lecture 1 V4. Each content slide has **3 main bullets**. Every main bullet teaches in at least two full sentences and has one or more teaching sub-bullets. Version B is the same text as paragraphs. Fonts are fixed: A main 14 pt, sub 13.5 pt; B 15.5 pt. Boxes are filled with text, not font changes. Rendered fill is A 0.90–1.00 and B 0.92–1.01 of the box, with no footer overlap. The deck has more bolding than V3.
+
+There is no limitation wording, analogy, metacommentary, method narration or summary closer. `check_v4.py` checks style (`tools/style_rules.py`), structure and repeated sentences: 0 issues and 0 near-duplicate sentences across 768 sentences.
+
+Fact-checked against James & Bell (2021) and Bukhari et al. (2017) as the slides were written; see `FACTCHECK_V4.md`. Slide 53 was retitled. All other titles are unchanged from V3.
+
+Build: `build/rbuild.sh`. It freezes `c4_tune.py` (chunks `c4_1`–`c4_4` plus fact-check and fill edits) into `content_l2_v4final.py`, builds both versions, renders them and reports the fill.

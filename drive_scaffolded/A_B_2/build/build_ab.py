@@ -61,19 +61,25 @@ EMU_PT = 12700
 W_PT, H_PT = BOX[2] / EMU_PT, BOX[3] / EMU_PT * float(os.environ.get("HFRAC", "1"))
 
 
+def _subs(sup):
+    return list(sup) if isinstance(sup, (list, tuple)) else [sup]
+
+
 def layout(version, groups, size):
-    """Return list of paragraph specs and total height in pt."""
+    """Return list of paragraph specs and total height in pt. sup may be a string or a list of sub-bullets."""
     paras = []
     if version == "A":
         for lead, sup in groups:
-            paras.append(dict(text=lead, lvl=0, size=size, marL=127000, indent=-127000, bu="•",
+            paras.append(dict(text=lead, lvl=0, size=size, marL=127000, indent=-127000, bu="\u2022",
                               ln=1.0, after=3))
-            paras.append(dict(text=sup, lvl=1, size=size - 0.5, marL=355600, indent=-152400, bu="◦",
-                              ln=1.0, after=9))
+            subs = _subs(sup)
+            for k, s in enumerate(subs):
+                paras.append(dict(text=s, lvl=1, size=size - 0.5, marL=355600, indent=-152400, bu="\u25e6",
+                                  ln=1.0, after=9 if k == len(subs) - 1 else 3))
     else:
         for lead, sup in groups:
-            paras.append(dict(text=lead + " " + sup, lvl=0, size=size, marL=0, indent=0, bu=None,
-                              ln=1.0, after=12))
+            paras.append(dict(text=lead + " " + " ".join(_subs(sup)), lvl=0, size=size, marL=0, indent=0,
+                              bu=None, ln=1.0, after=12))
     h = 0
     for p in paras:
         width = W_PT - p["marL"] / EMU_PT
@@ -82,6 +88,10 @@ def layout(version, groups, size):
 
 
 def fit(version, groups):
+    fixed = os.environ.get(f"FIXED_{version}") or os.environ.get("FIXED")
+    if fixed:
+        paras, h = layout(version, groups, float(fixed))
+        return paras, float(fixed), h
     for size in (15, 14.5, 14, 13.5, 13, 12.5):
         paras, h = layout(version, groups, size)
         if h <= H_PT:
@@ -152,7 +162,7 @@ def set_notes(slide, groups):
     tf = slide.notes_slide.notes_text_frame
     full = "\n".join(p.text for p in tf.paragraphs).replace("\x0b", "\n")
     refs = full[full.index("References:"):] if "References:" in full else ""
-    transcript = [plain(lead + " " + sup) for lead, sup in groups]
+    transcript = [plain(lead + " " + " ".join(_subs(sup))) for lead, sup in groups]
     lines = ["Teaching transcript:"] + transcript + [""] + [l for l in refs.split("\n")]
     tf.text = "\n".join(lines)
 
@@ -174,7 +184,7 @@ def build(version):
             for sh in list(slide.shapes):
                 if sh.has_text_frame and sh.text_frame.text.strip() in old:
                     sh._element.getparent().remove(sh._element)
-            if idx == 4:   # move the centred figure and its caption into the right column
+            if idx == 4 and LEC == "1":   # move the centred figure and its caption into the right column
                 for sh in slide.shapes:
                     if sh.name == "Google Shape;58;p4":
                         sh.left, sh.top = Emu(6610350 + (5067300 - sh.width) // 2), Emu(1715123)
