@@ -36,3 +36,17 @@ I rewrote only the teaching text and the six takeaways; images, videos, credits 
 - 0 style issues and 0 near-duplicate sentences across 497 sentences.
 
 The decks were delivered directly in the session; they are not in the repo because of the Git LFS quota. Rebuild them with `overview_build/rbuild.sh` from the uploaded source decks. The build script now updates the takeaways on the deck's last slide, whatever the slide count.
+
+## Lecture 000, 55-slide version, Version 4
+
+Source: the instructor's uploaded `Neuroethology_Lecture000_FA2026_Scaffolded_55_Version_A/B.pptx` (title, 53 content slides and 5 Key takeaways, with 20 embedded media files).
+
+Only the teaching text and the takeaways were rewritten; images, videos, credits, titles and the takeaway subtitle are unchanged. The text uses the same introductory V4 rules: 3 teaching main bullets with sub-bullets in A, the same text as paragraphs in B, fixed fonts (A 14/13.5 pt, B 15.5 pt), and rendered fill of A 0.90–1.00 and B 0.92–1.01. The check found 0 style issues and 0 near-duplicate sentences across 745 sentences.
+
+Corrections to the source text:
+- The 1963 coiners of "neuroethology" are **Jerram L. Brown** and Richard W. Hunsperger; the source had "S. L. Brown".
+- After the Second World War, Tinbergen worked in **Leiden** first and moved to Oxford in 1949; the source gave the reverse order.
+- The supernormal example now uses Tinbergen's documented **red rod with white bands**.
+- Unverified details were left out: a specific claim about Mayr later renaming "ultimate", the bilirubin example, and the "nine levels" scheme.
+
+The decks were delivered in the session; they are not committed because of the Git LFS quota. Rebuild them with `lecture000_55_build/rbuild.sh`.
