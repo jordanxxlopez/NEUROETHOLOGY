@@ -24,3 +24,15 @@ The earlier, more detailed draft of this lecture is kept in `build/detailed_draf
 **Build:** run `build/rbuild.sh`. It uses `trim.py` with the per-slide counts in `drops.json`, which came from render-based fill iteration.
 
 The two decks (about 124 MB each) are not in the repo: GitHub refused them because the repository has used up its Git LFS storage quota. They were delivered directly in the session. Rebuild them from the uploaded source decks with `build/rbuild.sh`.
+
+## Lecture 0 Overview, Version 4 (35 slides)
+
+Source: the instructor's uploaded `Neuroethology_Lecture0_Overview_Version_A/B.pptx` (title, 33 content slides and Key takeaways, with 20 embedded media files).
+
+I rewrote only the teaching text and the six takeaways; images, videos, credits and titles are unchanged. The text follows the same introductory rules as the 60-slide version, and the V4 format:
+- 3 main bullets per slide, each with sub-bullets.
+- Fixed fonts (A 14/13.5 pt, B 15.5 pt), replacing the source deck's 19.5/18 pt.
+- Rendered fill: A 0.91–1.00 and B 0.92–1.01.
+- 0 style issues and 0 near-duplicate sentences across 497 sentences.
+
+The decks were delivered directly in the session; they are not in the repo because of the Git LFS quota. Rebuild them with `overview_build/rbuild.sh` from the uploaded source decks. The build script now updates the takeaways on the deck's last slide, whatever the slide count.
